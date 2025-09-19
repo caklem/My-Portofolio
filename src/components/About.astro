@@ -1,0 +1,415 @@
+---
+---
+
+<section id="about" class="about section-padding">
+  <div class="container">
+    <div class="about-content">
+      <div class="about-left">
+        <div class="section-header">
+          <span class="section-subtitle">Get to know me</span>
+          <h2 class="section-title">About Me</h2>
+        </div>
+        
+        <div class="about-text">
+          <p>
+            Hi! I'm Mohammad Halim Perdana, a passionate creative developer with a love for crafting 
+            beautiful and functional digital experiences. With over 3 years of experience 
+            in web development, I specialize in creating modern, user-centered applications 
+            that solve real-world problems.
+          </p>
+          
+          <p>
+            My journey in tech started with curiosity and has evolved into a passion for 
+            creating seamless user experiences through clean code and thoughtful design. 
+            I believe in the power of collaboration and continuous learning.
+          </p>
+          
+          <p>
+            When I'm not coding, you can find me exploring new technologies, contributing 
+            to open-source projects, or enjoying a good cup of coffee while planning my 
+            next creative project.
+          </p>
+        </div>
+        
+        <div class="about-highlights">
+          <div class="highlight-card">
+            <div class="highlight-icon">🎯</div>
+            <div class="highlight-content">
+              <h3>Problem Solver</h3>
+              <p>Love tackling complex challenges with creative solutions</p>
+            </div>
+          </div>
+          
+          <div class="highlight-card">
+            <div class="highlight-icon">🚀</div>
+            <div class="highlight-content">
+              <h3>Fast Learner</h3>
+              <p>Always adapting to new technologies and best practices</p>
+            </div>
+          </div>
+          
+          <div class="highlight-card">
+            <div class="highlight-icon">🤝</div>
+            <div class="highlight-content">
+              <h3>Team Player</h3>
+              <p>Believe in collaboration and knowledge sharing</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="about-right">
+        <div class="code-window">
+          <div class="window-header">
+            <div class="window-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <div class="window-title">aboutMe.js</div>
+            <div class="window-actions"></div>
+          </div>
+          
+          <div class="code-content">
+            <div class="line-numbers">
+              <span>1</span>
+              <span>2</span>
+              <span>3</span>
+              <span>4</span>
+              <span>5</span>
+              <span>6</span>
+              <span>7</span>
+              <span>8</span>
+              <span>9</span>
+              <span>10</span>
+              <span>11</span>
+              <span>12</span>
+              <span>13</span>
+              <span>14</span>
+              <span>15</span>
+            </div>
+            
+            <div class="code-lines">
+              <span class="code-line">
+                <span class="keyword">const</span> 
+                <span class="variable">aboutMe</span> = {
+              </span>
+              <span class="code-line">
+                &nbsp;&nbsp;<span class="property">name</span>: 
+                <span class="string">'Mohammad Halim Perdana'</span>,
+              </span>
+              <span class="code-line">
+                &nbsp;&nbsp;<span class="property">role</span>: 
+                <span class="string">'Creative Developer'</span>,
+              </span>
+              <span class="code-line">
+                &nbsp;&nbsp;<span class="property">location</span>: 
+                <span class="string">'Indonesia'</span>,
+              </span>
+              <span class="code-line">
+                &nbsp;&nbsp;<span class="property">experience</span>: 
+                <span class="number">3</span>,
+              </span>
+              <span class="code-line">
+                &nbsp;&nbsp;<span class="property">technologies</span>: [
+              </span>
+              <span class="code-line">
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="string">'React'</span>, 
+                <span class="string">'TypeScript'</span>,
+              </span>
+              <span class="code-line">
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="string">'Node.js'</span>, 
+                <span class="string">'Python'</span>
+              </span>
+              <span class="code-line">
+                &nbsp;&nbsp;],
+              </span>
+              <span class="code-line">
+                &nbsp;&nbsp;<span class="property">passion</span>: 
+                <span class="string">'Building amazing UX'</span>,
+              </span>
+              <span class="code-line">
+                &nbsp;&nbsp;<span class="property">coffee</span>: 
+                <span class="boolean">true</span>,
+              </span>
+              <span class="code-line">
+                &nbsp;&nbsp;<span class="property">availableForWork</span>: 
+                <span class="boolean">true</span>
+              </span>
+              <span class="code-line">
+                };
+              </span>
+              <span class="code-line">
+                <br />
+              </span>
+              <span class="code-line">
+                <span class="comment">// Let's build something amazing! 🚀</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    background: #0a0a0f;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.1), transparent),
+                radial-gradient(circle at 80% 20%, rgba(118, 75, 162, 0.1), transparent);
+    pointer-events: none;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .section-header {
+    margin-bottom: 2rem;
+  }
+
+  .section-subtitle {
+    display: block;
+    color: #667eea;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    color: white;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .about-text {
+    margin-bottom: 2.5rem;
+  }
+
+  .about-text p {
+    color: #a0a0a0;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .highlight-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+  }
+
+  .highlight-card:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-5px);
+  }
+
+  .highlight-icon {
+    font-size: 2rem;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 12px;
+    flex-shrink: 0;
+  }
+
+  .highlight-content h3 {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem 0;
+  }
+
+  .highlight-content p {
+    color: #a0a0a0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .code-window {
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+  }
+
+  .window-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    background: rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .window-dots {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+
+  .dot.red { background: #ef4444; }
+  .dot.yellow { background: #f59e0b; }
+  .dot.green { background: #22c55e; }
+
+  .window-title {
+    color: #a0a0a0;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .code-content {
+    display: flex;
+    min-height: 400px;
+  }
+
+  .line-numbers {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 0 1.5rem 1.5rem;
+    background: rgba(0, 0, 0, 0.2);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    color: #666;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 0.85rem;
+    line-height: 1.8;
+    user-select: none;
+    min-width: 3rem;
+  }
+
+  .code-lines {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    flex: 1;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 0.85rem;
+    line-height: 1.8;
+  }
+
+  .code-line {
+    color: #a0a0a0;
+  }
+
+  .keyword { color: #c678dd; }
+  .variable { color: #e06c75; }
+  .property { color: #56b6c2; }
+  .string { color: #98c379; }
+  .number { color: #d19a66; }
+  .boolean { color: #d19a66; }
+  .comment { color: #7c7c7c; font-style: italic; }
+
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .container {
+      padding: 0 1.5rem;
+    }
+
+    .about-content {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .about-text p {
+      font-size: 1rem;
+    }
+
+    .highlight-card {
+      padding: 1.25rem;
+    }
+
+    .highlight-icon {
+      width: 50px;
+      height: 50px;
+      font-size: 1.5rem;
+    }
+
+    .code-content {
+      min-height: 300px;
+    }
+
+    .line-numbers,
+    .code-lines {
+      padding: 1rem;
+      font-size: 0.8rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .container {
+      padding: 0 1rem;
+    }
+
+    .about-content {
+      gap: 2rem;
+    }
+
+    .highlight-card {
+      flex-direction: column;
+      text-align: center;
+      gap: 1rem;
+    }
+
+    .window-header {
+      padding: 0.75rem 1rem;
+    }
+
+    .window-title {
+      font-size: 0.8rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+    }
+  }
+</style>

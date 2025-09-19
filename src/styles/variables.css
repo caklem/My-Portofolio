@@ -1,0 +1,101 @@
+/* CSS Custom Properties untuk theme customization */
+:root {
+  /* Colors */
+  --primary-color: #667eea;
+  --secondary-color: #764ba2;
+  --primary-gradient: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-light: rgba(255, 255, 255, 0.8);
+  
+  --background-primary: #ffffff;
+  --background-secondary: #f8fafc;
+  --background-dark: #1a1a1a;
+  
+  --border-color: rgba(102, 126, 234, 0.1);
+  --border-light: rgba(255, 255, 255, 0.1);
+  
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 15px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.15);
+  
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4rem;
+  
+  /* Typography */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 2rem;
+  --font-size-4xl: 2.5rem;
+  --font-size-5xl: 3.5rem;
+  
+  --line-height-tight: 1.1;
+  --line-height-normal: 1.5;
+  --line-height-loose: 1.75;
+  
+  /* Border radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 50%;
+  
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+  
+  /* Z-index */
+  --z-dropdown: 100;
+  --z-header: 1000;
+  --z-modal: 1100;
+  --z-tooltip: 1200;
+}
+
+/* Responsive font sizes using clamp */
+:root {
+  --fs-responsive-sm: clamp(0.875rem, 1.5vw, 1rem);
+  --fs-responsive-base: clamp(1rem, 2vw, 1.25rem);
+  --fs-responsive-lg: clamp(1.25rem, 2.5vw, 1.5rem);
+  --fs-responsive-xl: clamp(1.5rem, 3vw, 2rem);
+  --fs-responsive-2xl: clamp(2rem, 4vw, 2.5rem);
+  --fs-responsive-3xl: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+/* Dark theme variables (untuk future implementation) */
+[data-theme="dark"] {
+  --text-primary: #ffffff;
+  --text-secondary: #d1d5db;
+  --background-primary: #1a1a1a;
+  --background-secondary: #2d2d2d;
+  --border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --text-primary: #000000;
+    --text-secondary: #333333;
+    --border-color: #000000;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

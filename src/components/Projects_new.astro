@@ -1,0 +1,1635 @@
+---
+// Projects_new.astro - Portfolio Projects Section
+---
+
+<section id="projects" class="projects">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">
+        <span class="tag-icon">💎</span>
+        Portfolio Showcase
+      </span>
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-description">
+        A curated collection of my best work showcasing modern web development, 
+        creative solutions, and technical expertise across various technologies
+      </p>
+    </div>
+
+    <div class="projects-filter">
+      <button class="filter-btn active" data-filter="all">
+        <span class="filter-icon">🌟</span>
+        All Projects
+      </button>
+      <button class="filter-btn" data-filter="web">
+        <span class="filter-icon">🌐</span>
+        Web Development
+      </button>
+      <button class="filter-btn" data-filter="laravel">
+        <span class="filter-icon">🔥</span>
+        Laravel
+      </button>
+      <button class="filter-btn" data-filter="astro">
+        <span class="filter-icon">🚀</span>
+        Astro
+      </button>
+      <button class="filter-btn" data-filter="frontend">
+        <span class="filter-icon">🏢</span>
+        Company Profile
+      </button>
+    </div>
+
+    <div class="projects-grid">
+      <!-- Project 1 - E-Commerce Platform -->
+      <div class="project-card" data-category="web laravel" data-featured="true">
+        <div class="project-image">
+          <div class="image-placeholder">
+            <div class="placeholder-icon"></div>
+            <div class="placeholder-text">Sistem Parkir</div>
+          </div>
+          <div class="project-overlay">
+            <div class="overlay-content">
+              <button class="preview-btn" data-project="ecommerce">
+                <span class="btn-icon">👁️</span>
+                Live Demo
+                <a href="https://sipark.my.id/" target="_blank" ></a>
+              </button>
+              <button class="code-btn" data-project="ecommerce">
+                <span class="btn-icon">💻</span>
+                Source Code
+                <a href="https://github.com/caklem/SIstem-Parkir-Skripsi.git" target="_blank" ></a>
+              </button>
+            </div>
+          </div>
+          <div class="project-status featured">Featured</div>
+        </div>
+        <div class="project-content">
+          <div class="project-meta">
+            <span class="project-type">Full-Stack Development</span>
+            <span class="project-duration">3 months</span>
+          </div>
+          <h3 class="project-title">Sipark (Sistem Parkir)</h3>
+          <p class="project-description">
+            SiPark is an integrated parking management system for Hotel Golden Hill that automates slot reservations, speeds guest check-in/out, and optimizes space usage. It combines a guest-facing booking interface with a real-time operator dashboard for streamlined operations.
+          </p>
+          <div class="project-tech">
+            <span class="tech-badge laravel">Laravel</span>
+            <span class="tech-badge">MySQL</span>
+            <span class="tech-badge">Bootstrap</span>
+            <span class="tech-badge">PayPal API</span>
+          </div>
+          <div class="project-stats">
+            <div class="stat">
+              <span class="stat-value">15+</span>
+              <span class="stat-label">Features</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">98%</span>
+              <span class="stat-label">Performance</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">100%</span>
+              <span class="stat-label">Responsive</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2 - Company Profile -->
+      <div class="project-card" data-category="web frontend">
+        <div class="project-image">
+          <div class="image-placeholder">
+            <div class="placeholder-icon">�</div>
+            <div class="placeholder-text">Company Profile Perusahaan</div>
+          </div>
+          <div class="project-overlay">
+            <div class="overlay-content">
+              <a href="https://berkahcakrasolusindo.com/" target="_blank" class="preview-btn">
+                <span class="btn-icon">👁️</span>
+                Live Demo
+              </a>
+              <a href="https://github.com/caklem/Company-profile.git" target="_blank" class="code-btn">
+                <span class="btn-icon">💻</span>
+                Source Code
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-meta">
+            <span class="project-type">Company Profile</span>
+            <span class="project-duration">2 months</span>
+          </div>
+          <h3 class="project-title">Berkah Cakra Solusindo Company Profile</h3>
+          <p class="project-description">
+            Professional company profile website for PT. Berkah Cakra Solusindo featuring modern design, 
+            service showcase, company information, and responsive layout for optimal user experience.
+          </p>
+          <div class="project-tech">
+            <span class="tech-badge">HTML5</span>
+            <span class="tech-badge">CSS3</span>
+            <span class="tech-badge">JavaScript</span>
+            <span class="tech-badge astro">Astro</span>
+          </div>
+          <div class="project-stats">
+            <div class="stat">
+              <span class="stat-value">8+</span>
+              <span class="stat-label">Pages</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">96%</span>
+              <span class="stat-label">Performance</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">100%</span>
+              <span class="stat-label">Responsive</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3 - Malang Holy Fun -->
+      <div class="project-card" data-category="web frontend">
+        <div class="project-image">
+          <div class="image-placeholder">
+            <div class="placeholder-icon">🏞️</div>
+            <div class="placeholder-text">Malang Holy Fun</div>
+          </div>
+          <div class="project-overlay">
+            <div class="overlay-content">
+              <a href="https://caklem.github.io/Holy-fun/" target="_blank" class="preview-btn">
+                <span class="btn-icon">👁️</span>
+                Live Demo
+              </a>
+              <a href="https://github.com/caklem/Holy-fun.git" target="_blank" class="code-btn">
+                <span class="btn-icon">💻</span>
+                Source Code
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-meta">
+            <span class="project-type">Tourism Website</span>
+            <span class="project-duration">3 months</span>
+          </div>
+          <h3 class="project-title">Malang Holy Fun Tourism Platform</h3>
+          <p class="project-description">
+            Comprehensive tourism website for Malang showcasing beautiful destinations, 
+            travel packages, and holy places with interactive features and responsive design.
+          </p>
+          <div class="project-tech">
+            <span class="tech-badge">HTML5</span>
+            <span class="tech-badge">CSS3</span>
+            <span class="tech-badge">JavaScript</span>
+            <span class="tech-badge astro">Astro</span>
+          </div>
+          <div class="project-stats">
+            <div class="stat">
+              <span class="stat-value">15+</span>
+              <span class="stat-label">Destinations</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">95%</span>
+              <span class="stat-label">Performance</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">100%</span>
+              <span class="stat-label">Responsive</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 4 - Blog Platform -->
+      <div class="project-card" data-category="web frontend">
+        <div class="project-image">
+          <img src="public/project/Explore-indonesia.png" alt="Explore Indonesia" class="project-img" />
+          <div class="image-placeholder">
+            <div class="placeholder-icon"></div>
+            <!-- <div class="placeholder-text">Explore Indonesia</div> -->
+          </div>
+          <div class="project-overlay">
+            <div class="overlay-content">
+              <a href="https://explore-indonesia1.vercel.app/" target="_blank" class="preview-btn">
+                <span class="btn-icon">👁️</span>
+                Live Demo
+              </a>
+              <a href="https://github.com/caklem/Explore-Indonesia1.git" target="_blank" class="code-btn">
+                <span class="btn-icon">💻</span>
+                Source Code
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-meta">
+            <span class="project-type">Tourism Website</span>
+            <span class="project-duration">3 months</span>
+          </div>
+          <h3 class="project-title">Explore Indonesia</h3>
+          <p class="project-description">
+            A visually rich landing experience showcasing Indonesian islands with immersive imagery, smooth parallax headers, and easy booking CTAs. Built with responsive design and attention to performance.
+          </p>
+          <div class="project-tech">
+            <span class="tech-badge">HTML5</span>
+            <span class="tech-badge">CSS3</span>
+            <span class="tech-badge">JavaScript</span>
+            <span class="tech-badge astro">Astro</span>
+          </div>
+          <div class="project-stats">
+            <div class="stat">
+              <span class="stat-value">15+</span>
+              <span class="stat-label">Destinations</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">95%</span>
+              <span class="stat-label">Performance</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">100%</span>
+              <span class="stat-label">Responsive</span>
+            </div>
+          </div>
+        </div>
+      </div>
+        
+
+      <!-- Project 5 - Landing Page -->
+      <div class="project-card" data-category="web astro tailwind">
+        <div class="project-image">
+          <div class="image-placeholder">
+            <div class="placeholder-icon">🚀</div>
+            <div class="placeholder-text">Business Landing</div>
+          </div>
+          <div class="project-overlay">
+            <div class="overlay-content">
+              <button class="preview-btn" data-project="landing">
+                <span class="btn-icon">👁️</span>
+                Live Demo
+              </button>
+              <button class="code-btn" data-project="landing">
+                <span class="btn-icon">💻</span>
+                Source Code
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-meta">
+            <span class="project-type">Landing Page</span>
+            <span class="project-duration">2 weeks</span>
+          </div>
+          <h3 class="project-title">Business Landing Page</h3>
+          <p class="project-description">
+            High-converting landing page with modern design, smooth animations, 
+            contact forms, and mobile-first approach.
+          </p>
+          <div class="project-tech">
+            <span class="tech-badge astro">Astro</span>
+            <span class="tech-badge">Tailwind CSS</span>
+            <span class="tech-badge">GSAP</span>
+            <span class="tech-badge">Netlify</span>
+          </div>
+          <div class="project-stats">
+            <div class="stat">
+              <span class="stat-value">95+</span>
+              <span class="stat-label">PageSpeed</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">A+</span>
+              <span class="stat-label">GTmetrix</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">PWA</span>
+              <span class="stat-label">Ready</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 6 - API Gateway -->
+      <div class="project-card" data-category="web laravel">
+        <div class="project-image">
+          <div class="image-placeholder">
+            <div class="placeholder-icon">🔌</div>
+            <div class="placeholder-text">API Gateway</div>
+          </div>
+          <div class="project-overlay">
+            <div class="overlay-content">
+              <button class="preview-btn" data-project="api">
+                <span class="btn-icon">👁️</span>
+                Documentation
+              </button>
+              <button class="code-btn" data-project="api">
+                <span class="btn-icon">💻</span>
+                Source Code
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-meta">
+            <span class="project-type">Backend Development</span>
+            <span class="project-duration">3 months</span>
+          </div>
+          <h3 class="project-title">RESTful API Gateway</h3>
+          <p class="project-description">
+            Scalable API gateway with authentication, rate limiting, 
+            request/response transformation, and comprehensive documentation.
+          </p>
+          <div class="project-tech">
+            <span class="tech-badge laravel">Laravel</span>
+            <span class="tech-badge">JWT</span>
+            <span class="tech-badge">Swagger</span>
+            <span class="tech-badge">Docker</span>
+          </div>
+          <div class="project-stats">
+            <div class="stat">
+              <span class="stat-value">50+</span>
+              <span class="stat-label">Endpoints</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">99.9%</span>
+              <span class="stat-label">Uptime</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">JWT</span>
+              <span class="stat-label">Secure</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Load More Button -->
+    <div class="load-more-section">
+      <button class="load-more-btn">
+        <span class="btn-text">Load More Projects</span>
+        <span class="btn-icon">⚡</span>
+      </button>
+    </div>
+
+    <!-- Project Stats Summary -->
+    <div class="project-summary">
+      <div class="summary-item">
+        <div class="summary-number">50+</div>
+        <div class="summary-label">Total Projects</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-number">25+</div>
+        <div class="summary-label">Happy Clients</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-number">100%</div>
+        <div class="summary-label">Success Rate</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-number">3+</div>
+        <div class="summary-label">Years Experience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects {
+    background: #0a0a0f;
+    padding: 120px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .projects::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 80% 20%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(118, 75, 162, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    background: rgba(102, 126, 234, 0.1);
+    border: 1px solid rgba(102, 126, 234, 0.3);
+    border-radius: 25px;
+    color: #667eea;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+  }
+
+  .section-tag:hover {
+    background: rgba(102, 126, 234, 0.15);
+    border-color: rgba(102, 126, 234, 0.4);
+    transform: translateY(-2px);
+  }
+
+  .tag-icon {
+    font-size: 1rem;
+    animation: sparkle 2s ease-in-out infinite;
+  }
+
+  @keyframes sparkle {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.1) rotate(10deg); }
+  }
+
+  .section-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #ffffff, #667eea);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-description {
+    font-size: 1.1rem;
+    color: #e2e8f0;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .projects-filter {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .filter-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    color: #e2e8f0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+
+  .filter-btn:hover {
+    background: rgba(102, 126, 234, 0.15);
+    border-color: rgba(102, 126, 234, 0.4);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+  }
+
+  .filter-btn.active {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+  }
+
+  .filter-icon {
+    font-size: 1rem;
+    transition: transform 0.3s ease;
+  }
+
+  .filter-btn:hover .filter-icon {
+    transform: scale(1.2) rotate(10deg);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+  }
+
+  .project-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    position: relative;
+    backdrop-filter: blur(15px);
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+    transition: left 0.6s ease;
+    z-index: 1;
+  }
+
+  .project-card:hover::before {
+    left: 100%;
+  }
+
+  .project-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(102, 126, 234, 0.4);
+    box-shadow: 0 30px 60px rgba(102, 126, 234, 0.15);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .project-image {
+    height: 250px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .project-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    transition: transform 0.4s ease;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .project-card:hover .project-img {
+    transform: scale(1.05);
+  }
+
+  .image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .project-card:hover .image-overlay {
+    opacity: 1;
+  }
+
+  .image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 5;
+  }
+
+  .placeholder-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.8;
+  }
+
+  .placeholder-text {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #ffffff;
+    opacity: 0.9;
+  }
+
+  .project-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .project-card:hover .project-overlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .overlay-content {
+    display: flex;
+    gap: 1rem;
+    z-index: 15;
+    position: relative;
+  }
+
+  .preview-btn,
+  .code-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    text-decoration: none;
+    z-index: 20;
+    position: relative;
+    backdrop-filter: blur(10px);
+  }
+
+  .preview-btn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+  }
+
+  .code-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+  }
+
+  .preview-btn:hover,
+  .code-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+  }
+
+  /* Ensure buttons are always visible and clickable */
+  .project-overlay .preview-btn,
+  .project-overlay .code-btn {
+    pointer-events: auto;
+    z-index: 25;
+  }
+
+  .project-card:hover .overlay-content {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Special handling for anchor tag buttons */
+  .project-overlay a.preview-btn,
+  .project-overlay a.code-btn {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    z-index: 30 !important;
+  }
+
+  .project-status {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    z-index: 2;
+  }
+
+  .project-status.featured {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+  }
+
+  .project-content {
+    padding: 2rem;
+  }
+
+  .project-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    font-size: 0.8rem;
+  }
+
+  .project-type {
+    color: #667eea;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .project-duration {
+    color: #cbd5e1;
+    padding: 0.2rem 0.6rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+  }
+
+  .project-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+
+  .project-description {
+    color: #e2e8f0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .tech-badge {
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+  }
+
+  .tech-badge.laravel {
+    background: linear-gradient(135deg, #ff2d20, #e53e3e);
+    color: white;
+  }
+
+  .tech-badge.astro {
+    background: linear-gradient(135deg, #ff5d01, #ff7b2e);
+    color: white;
+  }
+
+  .tech-badge:not(.laravel):not(.astro) {
+    background: rgba(102, 126, 234, 0.15);
+    border: 1px solid rgba(102, 126, 234, 0.3);
+    color: #667eea;
+  }
+
+  .tech-badge:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+  }
+
+  .project-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1.5rem;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-value {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #667eea;
+    margin-bottom: 0.3rem;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: #cbd5e1;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .load-more-section {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .load-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: none;
+    border-radius: 15px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .load-more-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s ease;
+  }
+
+  .load-more-btn:hover::before {
+    left: 100%;
+  }
+
+  .load-more-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(102, 126, 234, 0.3);
+  }
+
+  .btn-icon {
+    font-size: 1.1rem;
+    transition: transform 0.3s ease;
+  }
+
+  .load-more-btn:hover .btn-icon {
+    transform: scale(1.2) rotate(180deg);
+  }
+
+  .project-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    padding: 3rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .summary-item {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .summary-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .summary-item:hover::before {
+    opacity: 1;
+  }
+
+  .summary-item:hover {
+    transform: translateY(-5px);
+    border-color: rgba(102, 126, 234, 0.3);
+    box-shadow: 0 15px 35px rgba(102, 126, 234, 0.15);
+  }
+
+  .summary-number {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #667eea;
+    display: block;
+    margin-bottom: 0.75rem;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .summary-label {
+    color: #e2e8f0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .projects {
+      padding: 80px 0;
+    }
+
+    .container {
+      padding: 0 1rem;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+    }
+
+    .projects-filter {
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 1rem;
+      font-size: 0.8rem;
+    }
+
+    .projects-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .project-image {
+      height: 200px;
+    }
+
+    .placeholder-icon {
+      font-size: 3rem;
+    }
+
+    .project-content {
+      padding: 1.5rem;
+    }
+
+    .project-stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .project-summary {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .section-title {
+      font-size: 1.8rem;
+    }
+
+    .projects-filter {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .filter-btn {
+      width: 100%;
+      max-width: 250px;
+    }
+
+    .overlay-content {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .preview-btn,
+    .code-btn {
+      padding: 0.5rem 1rem;
+      font-size: 0.8rem;
+    }
+
+    .project-content {
+      padding: 1rem;
+    }
+
+    .project-stats {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+
+    .project-summary {
+      grid-template-columns: 1fr;
+    }
+
+    .summary-item {
+      padding: 1rem;
+    }
+
+    .summary-number {
+      font-size: 2rem;
+    }
+  }
+
+  /* Animation for project cards */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .project-card {
+    animation: fadeInUp 0.6s ease-out;
+    animation-fill-mode: both;
+  }
+
+  .project-card:nth-child(1) { animation-delay: 0.1s; }
+  .project-card:nth-child(2) { animation-delay: 0.2s; }
+  .project-card:nth-child(3) { animation-delay: 0.3s; }
+  .project-card:nth-child(4) { animation-delay: 0.4s; }
+  .project-card:nth-child(5) { animation-delay: 0.5s; }
+  .project-card:nth-child(6) { animation-delay: 0.6s; }
+</style>
+
+<script>
+  // Enhanced Projects Functionality
+  document.addEventListener('DOMContentLoaded', () => {
+    setupProjectImages();
+    setupProjectFilters();
+    setupProjectInteractions();
+    setupLoadMore();
+    animateProjectStats();
+    setupIntersectionObserver();
+    setupGlobalButtonHandlers();
+  });
+
+  // Global button handlers using event delegation
+  function setupGlobalButtonHandlers() {
+    document.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement;
+      
+      // Handle preview button clicks
+      if (target.closest('.preview-btn')) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        const btn = target.closest('.preview-btn') as HTMLElement;
+        console.log('Global preview click detected', btn);
+        
+        if (btn.tagName === 'A' && btn.getAttribute('href')) {
+          const href = btn.getAttribute('href');
+          if (href) {
+            window.open(href, '_blank');
+            return;
+          }
+        }
+        
+        const project = btn.getAttribute('data-project');
+        showProjectModal(project, 'preview');
+      }
+      
+      // Handle code button clicks
+      if (target.closest('.code-btn')) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        const btn = target.closest('.code-btn') as HTMLElement;
+        console.log('Global code click detected', btn);
+        
+        if (btn.tagName === 'A' && btn.getAttribute('href')) {
+          const href = btn.getAttribute('href');
+          if (href) {
+            window.open(href, '_blank');
+            return;
+          }
+        }
+        
+        const project = btn.getAttribute('data-project');
+        showProjectModal(project, 'code');
+      }
+    });
+  }
+
+  // Setup project images
+  function setupProjectImages() {
+    // Add image for Berkah Cakra Solusindo project
+    const companyProfileCard = document.querySelector('[data-category="web frontend"] .project-image') as HTMLElement;
+    if (companyProfileCard) {
+      const existingPlaceholder = companyProfileCard.querySelector('.image-placeholder') as HTMLElement;
+      if (existingPlaceholder) {
+        // Create image element
+        const img = document.createElement('img');
+        img.src = '/project/cakra.png';
+        img.alt = 'Berkah Cakra Solusindo Company Profile';
+        img.className = 'project-img';
+        img.style.cssText = `
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: center center;
+          transition: transform 0.4s ease;
+          z-index: 1;
+        `;
+        
+        // Create overlay element
+        const overlay = document.createElement('div');
+        overlay.className = 'image-overlay';
+        overlay.style.cssText = `
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          opacity: 0;
+          transition: opacity 0.3s ease;
+          z-index: 3;
+        `;
+        overlay.innerHTML = `
+          <div class="placeholder-icon" style="font-size: 4rem; margin-bottom: 1rem; opacity: 0.9;">🏢</div>
+          <div class="placeholder-text" style="font-size: 1.2rem; font-weight: 600; color: #ffffff; opacity: 0.9;">Company Profile Perusahaan</div>
+        `;
+        
+        // Insert image and overlay
+        companyProfileCard.insertBefore(img, existingPlaceholder);
+        companyProfileCard.insertBefore(overlay, existingPlaceholder);
+        existingPlaceholder.style.display = 'none';
+        
+        // Add hover effects
+        const projectCard = companyProfileCard.closest('.project-card') as HTMLElement;
+        if (projectCard) {
+          projectCard.addEventListener('mouseenter', () => {
+            img.style.transform = 'scale(1.05)';
+            overlay.style.opacity = '1';
+          });
+          
+          projectCard.addEventListener('mouseleave', () => {
+            img.style.transform = 'scale(1)';
+            overlay.style.opacity = '0';
+          });
+        }
+      }
+    }
+
+    // Add image for Malang Holy Fun project
+    const holyFunCards = document.querySelectorAll('[data-category="web frontend"] .project-image') as NodeListOf<HTMLElement>;
+    const holyFunCard = holyFunCards[1]; // Second frontend card (Malang Holy Fun)
+    if (holyFunCard) {
+      const existingPlaceholder = holyFunCard.querySelector('.image-placeholder') as HTMLElement;
+      if (existingPlaceholder) {
+        // Create image element
+        const img = document.createElement('img');
+        img.src = '/project/Holy-fun.png';
+        img.alt = 'Malang Holy Fun Tourism Platform';
+        img.className = 'project-img';
+        img.style.cssText = `
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: center center;
+          transition: transform 0.4s ease;
+          z-index: 1;
+        `;
+        
+        // Create overlay element
+        const overlay = document.createElement('div');
+        overlay.className = 'image-overlay';
+        overlay.style.cssText = `
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          opacity: 0;
+          transition: opacity 0.3s ease;
+          z-index: 3;
+        `;
+        overlay.innerHTML = `
+          <div class="placeholder-icon" style="font-size: 4rem; margin-bottom: 1rem; opacity: 0.9;">🏞️</div>
+          <div class="placeholder-text" style="font-size: 1.2rem; font-weight: 600; color: #ffffff; opacity: 0.9;">Malang Holy Fun</div>
+        `;
+        
+        // Insert image and overlay
+        holyFunCard.insertBefore(img, existingPlaceholder);
+        holyFunCard.insertBefore(overlay, existingPlaceholder);
+        existingPlaceholder.style.display = 'none';
+        
+        // Add hover effects
+        const projectCard = holyFunCard.closest('.project-card') as HTMLElement;
+        if (projectCard) {
+          projectCard.addEventListener('mouseenter', () => {
+            img.style.transform = 'scale(1.05)';
+            overlay.style.opacity = '1';
+          });
+          
+          projectCard.addEventListener('mouseleave', () => {
+            img.style.transform = 'scale(1)';
+            overlay.style.opacity = '0';
+          });
+        }
+      }
+    }
+  }
+
+  // Project filtering functionality
+  function setupProjectFilters() {
+    const filterBtns = document.querySelectorAll('.filter-btn') as NodeListOf<HTMLElement>;
+    const projectCards = document.querySelectorAll('.project-card') as NodeListOf<HTMLElement>;
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Update active filter
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        
+        // Filter projects with animation
+        projectCards.forEach((card, index) => {
+          const category = card.getAttribute('data-category') || '';
+          const shouldShow = filter === 'all' || category.includes(filter || '');
+          
+          if (shouldShow) {
+            card.style.display = 'block';
+            setTimeout(() => {
+              card.style.opacity = '1';
+              card.style.transform = 'translateY(0)';
+            }, index * 100);
+          } else {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+              card.style.display = 'none';
+            }, 300);
+          }
+        });
+
+        // Add filter animation effect
+        btn.style.animation = 'none';
+        setTimeout(() => {
+          btn.style.animation = 'pulse 0.6s ease';
+        }, 10);
+      });
+    });
+  }
+
+  // Project card interactions
+  function setupProjectInteractions() {
+    const projectCards = document.querySelectorAll('.project-card') as NodeListOf<HTMLElement>;
+    
+    projectCards.forEach(card => {
+      // Hover effects
+      card.addEventListener('mouseenter', () => {
+        card.style.transform = 'translateY(-10px) scale(1.02)';
+        const overlay = card.querySelector('.project-overlay') as HTMLElement;
+        if (overlay) {
+          overlay.style.opacity = '1';
+          overlay.style.visibility = 'visible';
+        }
+        createFloatingParticles(card);
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'translateY(0) scale(1)';
+        const overlay = card.querySelector('.project-overlay') as HTMLElement;
+        if (overlay) {
+          overlay.style.opacity = '0';
+          overlay.style.visibility = 'hidden';
+        }
+      });
+
+      // Click interactions for buttons
+      const previewBtn = card.querySelector('.preview-btn') as HTMLElement;
+      const codeBtn = card.querySelector('.code-btn') as HTMLElement;
+
+      if (previewBtn) {
+        // Add multiple event handlers for better compatibility
+        previewBtn.addEventListener('click', handleButtonClick);
+        previewBtn.addEventListener('mousedown', handleButtonClick);
+        
+        function handleButtonClick(e: Event) {
+          e.preventDefault();
+          e.stopPropagation();
+          
+          console.log('Preview button clicked', previewBtn.tagName, previewBtn.getAttribute('href'));
+          
+          // If it's a link with href, open it directly
+          if (previewBtn.tagName === 'A' && previewBtn.getAttribute('href')) {
+            const href = previewBtn.getAttribute('href');
+            if (href) {
+              window.open(href, '_blank');
+              return;
+            }
+          } 
+          
+          // Fallback to modal
+          const project = previewBtn.getAttribute('data-project');
+          showProjectModal(project, 'preview');
+        }
+      }
+
+      if (codeBtn) {
+        // Add multiple event handlers for better compatibility
+        codeBtn.addEventListener('click', handleCodeClick);
+        codeBtn.addEventListener('mousedown', handleCodeClick);
+        
+        function handleCodeClick(e: Event) {
+          e.preventDefault();
+          e.stopPropagation();
+          
+          console.log('Code button clicked', codeBtn.tagName, codeBtn.getAttribute('href'));
+          
+          // If it's a link with href, open it directly
+          if (codeBtn.tagName === 'A' && codeBtn.getAttribute('href')) {
+            const href = codeBtn.getAttribute('href');
+            if (href) {
+              window.open(href, '_blank');
+              return;
+            }
+          }
+          
+          // Fallback to modal
+          const project = codeBtn.getAttribute('data-project');
+          showProjectModal(project, 'code');
+        }
+      }
+    });
+  }
+
+  // Load more functionality
+  function setupLoadMore() {
+    const loadMoreBtn = document.querySelector('.load-more-btn') as HTMLElement;
+    
+    if (loadMoreBtn) {
+      loadMoreBtn.addEventListener('click', () => {
+        // Simulate loading more projects
+        loadMoreBtn.style.transform = 'scale(0.95)';
+        loadMoreBtn.innerHTML = '<span class="btn-text">Loading...</span><span class="btn-icon">⏳</span>';
+        
+        setTimeout(() => {
+          loadMoreBtn.style.transform = 'scale(1)';
+          loadMoreBtn.innerHTML = '<span class="btn-text">No More Projects</span><span class="btn-icon">✅</span>';
+          loadMoreBtn.style.opacity = '0.6';
+          loadMoreBtn.style.cursor = 'not-allowed';
+        }, 2000);
+      });
+    }
+  }
+
+  // Animate project stats
+  function animateProjectStats() {
+    const summaryNumbers = document.querySelectorAll('.summary-number') as NodeListOf<HTMLElement>;
+    
+    summaryNumbers.forEach(stat => {
+      const finalNumber = stat.textContent?.replace(/\D/g, '') || '0';
+      const suffix = stat.textContent?.replace(/\d/g, '') || '';
+      
+      if (finalNumber !== '0') {
+        animateCounter(stat, parseInt(finalNumber), suffix);
+      }
+    });
+  }
+
+  // Counter animation
+  function animateCounter(element: HTMLElement, target: number, suffix: string) {
+    let current = 0;
+    const increment = target / 50;
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) {
+        current = target;
+        clearInterval(timer);
+      }
+      element.textContent = Math.floor(current) + suffix;
+    }, 40);
+  }
+
+  // Intersection Observer for animations
+  function setupIntersectionObserver() {
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const card = entry.target as HTMLElement;
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    const projectCards = document.querySelectorAll('.project-card');
+    projectCards.forEach(card => {
+      observer.observe(card);
+    });
+  }
+
+  // Create floating particles effect
+  function createFloatingParticles(element: HTMLElement) {
+    const rect = element.getBoundingClientRect();
+    
+    for (let i = 0; i < 5; i++) {
+      const particle = document.createElement('div');
+      particle.style.cssText = `
+        position: fixed;
+        width: 4px;
+        height: 4px;
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 1000;
+        left: ${rect.left + Math.random() * rect.width}px;
+        top: ${rect.top + Math.random() * rect.height}px;
+        opacity: 1;
+        transition: all 1s ease-out;
+      `;
+      
+      document.body.appendChild(particle);
+      
+      setTimeout(() => {
+        particle.style.transform = `translateY(-50px) scale(0)`;
+        particle.style.opacity = '0';
+      }, 100);
+      
+      setTimeout(() => {
+        particle.remove();
+      }, 1100);
+    }
+  }
+
+  // Show project modal (placeholder)
+  function showProjectModal(project: string | null, type: string) {
+    if (!project) return;
+    
+    // Create modal overlay
+    const modal = document.createElement('div');
+    modal.style.cssText = `
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    `;
+
+    const modalContent = document.createElement('div');
+    modalContent.style.cssText = `
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 2rem;
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      color: white;
+      transform: scale(0.8);
+      transition: transform 0.3s ease;
+    `;
+
+    modalContent.innerHTML = `
+      <h3 style="margin-bottom: 1rem; color: #667eea;">Project: ${project}</h3>
+      <p style="margin-bottom: 2rem; color: #e2e8f0;">
+        ${type === 'preview' ? 'Live demo will open in a new tab' : 'Source code will open in a new tab'}
+      </p>
+      <button id="closeModal" style="
+        padding: 0.75rem 1.5rem;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border: none;
+        border-radius: 10px;
+        color: white;
+        cursor: pointer;
+        font-weight: 600;
+      ">Close</button>
+    `;
+
+    modal.appendChild(modalContent);
+    document.body.appendChild(modal);
+
+    // Animate modal
+    setTimeout(() => {
+      modal.style.opacity = '1';
+      modalContent.style.transform = 'scale(1)';
+    }, 10);
+
+    // Close modal
+    const closeBtn = modal.querySelector('#closeModal');
+    const closeModal = () => {
+      modal.style.opacity = '0';
+      modalContent.style.transform = 'scale(0.8)';
+      setTimeout(() => {
+        document.body.removeChild(modal);
+      }, 300);
+    };
+
+    closeBtn?.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+  }
+
+  // Add CSS animations
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 5px rgba(102, 126, 234, 0.5); }
+      50% { box-shadow: 0 0 25px rgba(102, 126, 234, 0.8); }
+    }
+
+    .project-card {
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    
+    /* Force overlay visibility on hover */
+    .project-card:hover .project-overlay {
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+    
+    /* Ensure buttons are interactive */
+    .project-overlay .preview-btn,
+    .project-overlay .code-btn {
+      pointer-events: auto !important;
+      position: relative !important;
+      z-index: 50 !important;
+    }
+    
+    /* Make sure anchor buttons work */
+    .project-overlay a.preview-btn,
+    .project-overlay a.code-btn {
+      pointer-events: auto !important;
+      cursor: pointer !important;
+      z-index: 100 !important;
+      display: flex !important;
+    }
+    
+    /* Debugging visibility */
+    .project-overlay {
+      pointer-events: auto !important;
+    }
+    
+    .overlay-content {
+      pointer-events: auto !important;
+    }
+  `;
+  document.head.appendChild(style);
+</script>
