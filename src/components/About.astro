@@ -6,29 +6,51 @@
     <div class="about-content">
       <div class="about-left">
         <div class="section-header">
-          <span class="section-subtitle">Get to know me</span>
-          <h2 class="section-title">About Me</h2>
+          <div class="section-title-wrap">
+            <span class="section-subtitle">
+              <span class="lang-en">Get to know me</span>
+              <span class="lang-id">Kenali saya</span>
+            </span>
+            <h2 class="section-title">
+              <span class="lang-en">About Me</span>
+              <span class="lang-id">Tentang Saya</span>
+            </h2>
+          </div>
+
+          <div class="lang-toggle" role="tablist" aria-label="Language selector">
+            <button class="lang-btn" data-lang="id" aria-pressed="false">ID</button>
+            <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
         </div>
         
         <div class="about-text">
-          <p>
-            Hi! I'm Mohammad Halim Perdana, a passionate creative developer with a love for crafting 
-            beautiful and functional digital experiences. With over 3 years of experience 
-            in web development, I specialize in creating modern, user-centered applications 
-            that solve real-world problems.
-          </p>
-          
-          <p>
-            My journey in tech started with curiosity and has evolved into a passion for 
-            creating seamless user experiences through clean code and thoughtful design. 
-            I believe in the power of collaboration and continuous learning.
-          </p>
-          
-          <p>
-            When I'm not coding, you can find me exploring new technologies, contributing 
-            to open-source projects, or enjoying a good cup of coffee while planning my 
-            next creative project.
-          </p>
+          <div class="lang lang-id">
+            <p>
+              Seorang Web Developer tingkat pemula dengan minat kuat pada pengembangan aplikasi web berbasis Laravel serta pembuatan antarmuka yang responsif dan berorientasi pada pengalaman pengguna. Memiliki pengalaman magang sebagai Fullstack Web Developer di PT Otak Kanan, dengan keterlibatan dalam pengembangan sistem menggunakan Laravel, CodeIgniter, Tailwind CSS, MySQL, integrasi API, serta penerapan prinsip UI/UX untuk meningkatkan kualitas produk.
+            </p>
+
+            <p>
+              Selain itu, memiliki pengalaman sebagai freelance developer yang menangani berbagai proyek menggunakan Astro dan CodeIgniter, sehingga mampu beradaptasi dengan kebutuhan dan tantangan teknis yang beragam. Selama masa studi, turut mengerjakan proyek pengembangan aplikasi mobile sebagai tugas besar, yaitu aplikasi BPJS OCR berbasis Android yang dapat melakukan konversi teks dari gambar (image-to-text) menggunakan teknologi Optical Character Recognition (OCR).
+            </p>
+
+            <p>
+              Memiliki kompetensi tambahan di bidang desain grafis, video editing, videografi, dan fotografi, yang memberikan nilai tambah dalam menghasilkan produk digital dengan aspek visual yang lebih kuat dan profesional. Individu yang cepat belajar, adaptif, mampu bekerja dalam tim, serta memiliki komitmen tinggi untuk terus berkembang dan memberikan kontribusi nyata dalam proyek-proyek teknologi informasi.
+            </p>
+          </div>
+
+          <div class="lang lang-en">
+            <p>
+              A junior Web Developer with a strong interest in building Laravel-based web applications and crafting responsive, user-focused interfaces. Interned as a Fullstack Web Developer at PT Otak Kanan, involved in system development using Laravel, CodeIgniter, Tailwind CSS, MySQL, API integration, and applying UI/UX principles to improve product quality.
+            </p>
+
+            <p>
+              Additionally experienced as a freelance developer handling various projects using Astro and CodeIgniter, able to adapt to diverse technical requirements and challenges. During my studies, I worked on a mobile application final project — a BPJS OCR Android app capable of converting text from images (image-to-text) using Optical Character Recognition (OCR).
+            </p>
+
+            <p>
+              Also skilled in graphic design, video editing, videography, and photography, which adds extra value in producing visually stronger and more professional digital products. A quick learner, adaptable, team player, and highly committed to continuous growth and contributing meaningfully to IT projects.
+            </p>
+          </div>
         </div>
         
         <div class="about-highlights">
@@ -155,7 +177,7 @@
 
 <style>
   .about {
-    background: #0a0a0f;
+    background: linear-gradient(180deg, #07070a 0%, #000000 100%);
     position: relative;
     overflow: hidden;
   }
@@ -167,8 +189,9 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.1), transparent),
-                radial-gradient(circle at 80% 20%, rgba(118, 75, 162, 0.1), transparent);
+    /* Dark overlay to enforce night/dark-only mode and remove bright 'morning' highlights */
+    background: radial-gradient(circle at 20% 50%, rgba(0, 0, 0, 0.45), transparent 30%),
+                radial-gradient(circle at 80% 20%, rgba(0, 0, 0, 0.35), transparent 30%);
     pointer-events: none;
   }
 
@@ -209,6 +232,31 @@
     line-height: 1.2;
   }
 
+  /* Language toggle and translation visibility */
+  #about .lang { display: none; }
+  #about[data-lang="id"] .lang-id { display: block; }
+  #about[data-lang="en"] .lang-en { display: block; }
+
+  .section-title-wrap { display: flex; flex-direction: column; gap: 0.25rem; }
+  .lang-toggle { margin-top: 0.5rem; display: flex; gap: 0.5rem; }
+  .lang-btn {
+    background: transparent;
+    border: 1px solid var(--border-secondary);
+    color: var(--text-secondary);
+    padding: 0.35rem 0.6rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .lang-btn[aria-pressed="true"] {
+    background: var(--primary-gradient);
+    color: var(--text-primary);
+    border-color: transparent;
+    box-shadow: var(--shadow-accent);
+    transform: translateY(-1px);
+  }
+
   .about-text {
     margin-bottom: 2.5rem;
   }
@@ -231,15 +279,15 @@
     align-items: flex-start;
     gap: 1rem;
     padding: 1.5rem;
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(10px);
+    background: var(--bg-card);
+    backdrop-filter: blur(8px);
     border-radius: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border-primary);
     transition: all 0.3s ease;
   }
 
   .highlight-card:hover {
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--bg-card-hover);
     transform: translateY(-5px);
   }
 
@@ -250,9 +298,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #667eea, #764ba2);
+    background: linear-gradient(135deg, rgba(102,126,234,0.95), rgba(118,75,162,0.95));
     border-radius: 12px;
     flex-shrink: 0;
+    box-shadow: var(--shadow-accent);
   }
 
   .highlight-content h3 {
@@ -270,10 +319,10 @@
   }
 
   .code-window {
-    background: rgba(0, 0, 0, 0.4);
+    background: rgba(0, 0, 0, 0.75);
     border-radius: 12px;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.03);
     backdrop-filter: blur(10px);
   }
 
@@ -282,8 +331,8 @@
     align-items: center;
     justify-content: space-between;
     padding: 1rem 1.5rem;
-    background: rgba(0, 0, 0, 0.3);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.6);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
   }
 
   .window-dots {
@@ -302,7 +351,7 @@
   .dot.green { background: #22c55e; }
 
   .window-title {
-    color: #a0a0a0;
+    color: var(--text-tertiary);
     font-size: 0.9rem;
     font-weight: 500;
   }
@@ -316,9 +365,9 @@
     display: flex;
     flex-direction: column;
     padding: 1.5rem 0 1.5rem 1.5rem;
-    background: rgba(0, 0, 0, 0.2);
-    border-right: 1px solid rgba(255, 255, 255, 0.1);
-    color: #666;
+    background: rgba(255, 255, 255, 0.02);
+    border-right: 1px solid var(--border-secondary);
+    color: var(--text-tertiary);
     font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
     font-size: 0.85rem;
     line-height: 1.8;
@@ -413,3 +462,53 @@
     }
   }
 </style>
+
+<script>
+  (function(){
+    const section = document.getElementById('about');
+    if (!section) return;
+
+    const saved = localStorage.getItem('siteLang');
+    const systemPref = (navigator.language || navigator.userLanguage || '').startsWith('id') ? 'id' : 'en';
+    const initial = saved || systemPref || 'id';
+
+    function setLang(l) {
+      section.setAttribute('data-lang', l);
+      localStorage.setItem('siteLang', l);
+      section.querySelectorAll('.lang-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l ? 'true' : 'false'));
+
+      // Notify global listeners, but avoid loop if global already set
+      try {
+        if (window.langUtils && typeof window.langUtils.getCurrentLang === 'function') {
+          const current = window.langUtils.getCurrentLang();
+          if (current !== l && typeof window.langUtils.setLang === 'function') {
+            window.langUtils.setLang(l);
+          }
+        } else {
+          window.dispatchEvent(new CustomEvent('langChanged', { detail: { lang: l } }));
+        }
+      } catch (e) {
+        // ignore
+      }
+    }
+
+    // Initialize
+    setLang(initial);
+
+    // Attach listeners
+    section.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => setLang(btn.dataset.lang));
+    });
+
+    // Respond to global language changes
+    window.addEventListener('langChanged', (e) => {
+      const lang = e.detail?.lang || localStorage.getItem('siteLang');
+      if (lang) setLang(lang);
+    });
+
+    // Sync across tabs
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'siteLang' && e.newValue) setLang(e.newValue);
+    });
+  })();
+</script>
