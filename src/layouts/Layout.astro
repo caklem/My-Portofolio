@@ -4,91 +4,475 @@ export interface Props {
 	description?: string;
 }
 
-const { title = "Mohammad Halim Perdana - Web Developer", description = "Creative Developer & Designer specializing in modern web development and user-centered design" } = Astro.props;
+const {
+	title = "Mohammad Halim Perdana - Web Developer",
+	description = "Creative Developer & Designer specializing in modern web development and user-centered design",
+} = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0, shrink-to-fit=no"
+		/>
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
-		<meta name="theme-color" content="#667eea" />
+		<meta name="theme-color" content="#4ea5cf" />
 		<title>{title}</title>
-		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+			rel="stylesheet"
+		/>
 		<script>
-		  // Apply saved theme immediately to avoid flash — force dark to prevent white background
-		  (function(){
-		    try {
-		      let saved = localStorage.getItem('theme');
-		      // If saved theme is light, override it to dark for consistent dark-only appearance
-		      if (saved === 'light') {
-		        saved = 'dark';
-		        localStorage.setItem('theme', 'dark');
-		      }
-		      const theme = saved || 'dark';
-		      document.documentElement.setAttribute('data-theme', theme);
-		      // Inline fallback backgrounds to prevent flash before CSS loads
-		      document.documentElement.style.background = '#0a0a0f';
-		      if (document.body) document.body.style.background = '#0a0a0f';
-		    } catch (e) { /* ignore */ }
-		  })();
-<script>
-  (function(){
-    try {
-      const saved = localStorage.getItem('siteLang');
-      const systemPref = (navigator.language || navigator.userLanguage || '').startsWith('id') ? 'id' : 'en';
-      const lang = saved || systemPref || 'en';
+			// Apply saved theme immediately to avoid flash — force dark to prevent white background
+			(function () {
+				try {
+					let saved = localStorage.getItem("theme");
+					// If saved theme is light, override it to dark for consistent dark-only appearance
+					if (saved === "light") {
+						saved = "dark";
+						localStorage.setItem("theme", "dark");
+					}
+					const theme = saved || "dark";
+					document.documentElement.setAttribute("data-theme", theme);
+					// Inline fallback backgrounds to prevent flash before CSS loads
+					document.documentElement.style.background = "#0a0a0f";
+					if (document.body)
+						document.body.style.background = "#0a0a0f";
+				} catch (e) {
+					/* ignore */
+				}
+			})();
 
-      // Apply immediately
-      document.documentElement.setAttribute('data-lang', lang);
-      document.documentElement.setAttribute('lang', lang === 'id' ? 'id' : 'en');
+			// Initialize global language utility used by Header/About and others
+			(function () {
+				try {
+					const win = window as any;
+					const I18N: Record<string, { en: string; id: string }> = {
+						header_home: { en: "Home", id: "Beranda" },
+						header_about: { en: "About", id: "Tentang" },
+						header_experience: { en: "Experience", id: "Pengalaman" },
+						header_projects: { en: "Projects", id: "Proyek" },
+						header_project_detail: {
+							en: "Project Detail",
+							id: "Detail Proyek",
+						},
+						header_skills: { en: "Skills", id: "Keahlian" },
+						header_contact: { en: "Contact", id: "Kontak" },
+						header_hire: { en: "Hire Me", id: "Hubungi Saya" },
+						hero_greeting: { en: "Hello, I'm", id: "Halo, saya" },
+						hero_role_1: {
+							en: "Web Developer",
+							id: "Web Developer",
+						},
+						hero_role_2: {
+							en: "& IT Generalist",
+							id: "& IT Generalis",
+						},
+						hero_description: {
+							en: "A graduate of Politeknik Negeri Malang in Informatics Engineering, specializing in web development and design. While my core expertise lies in creating modern digital experiences, I embrace versatility as an IT generalist, adapting to diverse technological challenges with passion and precision.",
+							id: "Lulusan Teknik Informatika Politeknik Negeri Malang yang berfokus pada pengembangan web dan desain. Keahlian utama saya adalah membangun pengalaman digital modern, sekaligus tetap adaptif sebagai IT generalis untuk menghadapi beragam tantangan teknologi dengan semangat dan presisi.",
+						},
+						hero_stat_projects: { en: "Projects", id: "Proyek" },
+						hero_stat_years: {
+							en: "Years Experience",
+							id: "Tahun Pengalaman",
+						},
+						hero_stat_clients: {
+							en: "Happy Clients",
+							id: "Klien Puas",
+						},
+						hero_stat_experiences: {
+							en: "Work Experiences",
+							id: "Pengalaman Kerja",
+						},
+						hero_stat_freshgrad: {
+							en: "Fresh Graduate",
+							id: "Fresh Graduate",
+						},
+						hero_stat_since: {
+							en: "Professional Since",
+							id: "Profesional Sejak",
+						},
+						hero_cta_work: {
+							en: "View My Work",
+							id: "Lihat Karya Saya",
+						},
+						hero_cta_contact: {
+							en: "Get In Touch",
+							id: "Hubungi Saya",
+						},
+						hero_available: {
+							en: "Available for work",
+							id: "Tersedia untuk bekerja",
+						},
+						hero_scroll: {
+							en: "Scroll down",
+							id: "Gulir ke bawah",
+						},
+						projects_tag: {
+							en: "Portfolio Showcase",
+							id: "Portofolio Unggulan",
+						},
+						projects_title: {
+							en: "Portfolio",
+							id: "Portofolio",
+						},
+						projects_desc: {
+							en: "A portfolio of projects I have built, featuring modern web development, creative solutions, and technical expertise across various technologies.",
+							id: "Portofolio proyek yang saya kerjakan, menampilkan pengembangan web modern, solusi kreatif, dan keahlian teknis di berbagai teknologi.",
+						},
+						projects_filter_all: {
+							en: "All Projects",
+							id: "Semua Proyek",
+						},
+						projects_filter_web: {
+							en: "Web Development",
+							id: "Pengembangan Web",
+						},
+						projects_filter_laravel: {
+							en: "Laravel",
+							id: "Laravel",
+						},
+						projects_filter_astro: { en: "Astro", id: "Astro" },
+						projects_filter_cp: {
+							en: "Company Profile",
+							id: "Profil Perusahaan",
+						},
+						projects_live_demo: {
+							en: "Live Demo",
+							id: "Demo Langsung",
+						},
+						projects_source_code: {
+							en: "Source Code",
+							id: "Kode Sumber",
+						},
+						projects_featured: { en: "Featured", id: "Unggulan" },
+						projects_deploy_note_prefix: {
+							en: "Some projects are not deployed yet. For a more complete list, see",
+							id: "Beberapa project belum di-deploy. Untuk list project yang lebih lengkap, lihat di",
+						},
+						projects_deploy_note_suffix: { en: ".", id: "." },
+						projects_load_more: {
+							en: "Load More Projects",
+							id: "Muat Lebih Banyak Proyek",
+						},
+						projects_no_more: {
+							en: "No More Projects",
+							id: "Tidak Ada Proyek Lagi",
+						},
+						projects_summary_total: {
+							en: "Total Projects",
+							id: "Total Proyek",
+						},
+						projects_summary_clients: {
+							en: "Happy Clients",
+							id: "Klien Puas",
+						},
+						projects_summary_success: {
+							en: "Success Rate",
+							id: "Tingkat Keberhasilan",
+						},
+						projects_summary_years: {
+							en: "Years Experience",
+							id: "Tahun Pengalaman",
+						},
+						projects_type_fullstack: {
+							en: "Full-Stack Development",
+							id: "Pengembangan Full-Stack",
+						},
+						projects_type_company: {
+							en: "Company Profile",
+							id: "Profil Perusahaan",
+						},
+						projects_type_tourism: {
+							en: "Tourism Website",
+							id: "Website Pariwisata",
+						},
+						projects_duration_3m: { en: "3 months", id: "3 bulan" },
+						projects_duration_2m: { en: "2 months", id: "2 bulan" },
+						projects_stat_features: { en: "Features", id: "Fitur" },
+						projects_stat_performance: {
+							en: "Performance",
+							id: "Performa",
+						},
+						projects_stat_responsive: {
+							en: "Responsive",
+							id: "Responsif",
+						},
+						projects_stat_pages: { en: "Pages", id: "Halaman" },
+						projects_stat_destinations: {
+							en: "Destinations",
+							id: "Destinasi",
+						},
+						projects_stat_services: {
+							en: "Services",
+							id: "Layanan",
+						},
+						projects_card_sipark_title: {
+							en: "Sipark (Sistem Parkir)",
+							id: "Sipark (Sistem Parkir)",
+						},
+						projects_card_sipark_desc: {
+							en: "SiPark is an integrated parking management system for Hotel Golden Hill that automates slot reservations, speeds guest check-in/out, and optimizes space usage. It combines a guest-facing booking interface with a real-time operator dashboard for streamlined operations.",
+							id: "SiPark adalah sistem manajemen parkir terintegrasi untuk Hotel Golden Hill yang mengotomasi reservasi slot, mempercepat check-in/check-out tamu, dan mengoptimalkan penggunaan lahan. Sistem ini menggabungkan antarmuka pemesanan tamu dengan dashboard operator real-time untuk operasional yang lebih efisien.",
+						},
+						projects_card_bcs_title: {
+							en: "Berkah Cakra Solusindo Company Profile",
+							id: "Company Profile Berkah Cakra Solusindo",
+						},
+						projects_card_bcs_desc: {
+							en: "Professional company profile website for PT. Berkah Cakra Solusindo featuring modern design, service showcase, company information, and responsive layout for optimal user experience.",
+							id: "Website company profile profesional untuk PT. Berkah Cakra Solusindo dengan desain modern, showcase layanan, informasi perusahaan, dan layout responsif untuk pengalaman pengguna yang optimal.",
+						},
+						projects_card_mhf_title: {
+							en: "Malang Holy Fun Tourism Platform",
+							id: "Platform Wisata Malang Holy Fun",
+						},
+						projects_card_mhf_desc: {
+							en: "Comprehensive tourism website for Malang showcasing beautiful destinations, travel packages, and holy places with interactive features and responsive design.",
+							id: "Website pariwisata komprehensif untuk Malang yang menampilkan destinasi menarik, paket perjalanan, dan wisata religi dengan fitur interaktif serta desain responsif.",
+						},
+						projects_card_explore_title: {
+							en: "Explore Indonesia",
+							id: "Explore Indonesia",
+						},
+						projects_card_explore_desc: {
+							en: "A visually rich landing experience showcasing Indonesian islands with immersive imagery, smooth parallax headers, and easy booking CTAs. Built with responsive design and attention to performance.",
+							id: "Landing page visual yang menampilkan pulau-pulau Indonesia dengan imagery imersif, header parallax yang halus, dan CTA pemesanan yang mudah. Dibangun dengan desain responsif dan fokus pada performa.",
+						},
+						projects_card_kjt_title: {
+							en: "Kurnia Jaya Teknik Company Profile",
+							id: "Company Profile Kurnia Jaya Teknik",
+						},
+						projects_card_kjt_desc: {
+							en: "Professional company profile website for PT. Kurnia Jaya Teknik, an industrial engineering company. Features modern design, service portfolio, company information, and contact integration with responsive layout.",
+							id: "Website company profile profesional untuk PT. Kurnia Jaya Teknik, perusahaan engineering industri. Memiliki desain modern, portofolio layanan, informasi perusahaan, dan integrasi kontak dengan layout responsif.",
+						},
+						detail_back_to_projects: {
+							en: "Back to project list",
+							id: "Kembali ke daftar project",
+						},
+						detail_eyebrow: {
+							en: "Project Detail",
+							id: "Detail Proyek",
+						},
+						detail_view_website: {
+							en: "View Website",
+							id: "Lihat Website",
+						},
+						detail_view_source_code: {
+							en: "View Source Code",
+							id: "Lihat Source Code",
+						},
+						detail_repo_note_with_live: {
+							en: "Some other projects are not deployed yet. For a more complete version, check my GitHub profile:",
+							id: "Beberapa project lain belum di-deploy. Untuk versi yang lebih lengkap, cek GitHub profile saya:",
+						},
+						detail_repo_note_without_live: {
+							en: "This project is not deployed yet. For details and latest updates, check my GitHub profile:",
+							id: "Project ini belum di-deploy. Untuk detail dan update terbarunya, cek GitHub profile saya:",
+						},
+						detail_tech_title: {
+							en: "Technology",
+							id: "Teknologi",
+						},
+						detail_highlights_title: {
+							en: "Highlights",
+							id: "Poin Utama",
+						},
+						skills_tag: {
+							en: "Technical Expertise",
+							id: "Keahlian Teknis",
+						},
+						skills_title: {
+							en: "Skills & Technologies",
+							id: "Keahlian & Teknologi",
+						},
+						skills_desc: {
+							en: "Comprehensive technical skills in modern web development technologies and frameworks, backed by real-world experience and continuous learning",
+							id: "Keahlian teknis komprehensif pada teknologi dan framework web modern, didukung pengalaman nyata serta pembelajaran berkelanjutan",
+						},
+						contact_tag: {
+							en: "Get In Touch",
+							id: "Mari Terhubung",
+						},
+						contact_title: { en: "Contact Me", id: "Hubungi Saya" },
+						contact_desc: {
+							en: "Ready to start your next project? Let's work together to create something amazing.",
+							id: "Siap memulai proyek berikutnya? Mari bekerja sama untuk menciptakan sesuatu yang luar biasa.",
+						},
+						contact_email_desc: {
+							en: "Send me an email and I'll get back to you as soon as possible.",
+							id: "Kirim email kepada saya dan saya akan segera membalas secepat mungkin.",
+						},
+						contact_send_email: {
+							en: "Send Email",
+							id: "Kirim Email",
+						},
+						contact_social_title: {
+							en: "Find me on social media",
+							id: "Temukan saya di media sosial",
+						},
+						footer_quick_links: {
+							en: "Quick Links",
+							id: "Tautan Cepat",
+						},
+						footer_services: { en: "Services", id: "Layanan" },
+						footer_newsletter: {
+							en: "Newsletter",
+							id: "Newsletter",
+						},
+						footer_news_desc: {
+							en: "Subscribe to get updates about new projects and tech insights.",
+							id: "Berlangganan untuk mendapatkan update proyek baru dan insight teknologi.",
+						},
+						footer_email_placeholder: {
+							en: "Enter your email",
+							id: "Masukkan email kamu",
+						},
+					};
 
-      // Expose simple language utilities for other components
-      window.langUtils = {
-        getCurrentLang: () => document.documentElement.getAttribute('data-lang'),
-        setLang: (l) => {
-          document.documentElement.setAttribute('data-lang', l);
-          document.documentElement.setAttribute('lang', l === 'id' ? 'id' : 'en');
-          localStorage.setItem('siteLang', l);
-          window.dispatchEvent(new CustomEvent('langChanged', { detail: { lang: l } }));
-        }
-      };
+					const applyI18n = (lang: string) => {
+						const normalized = lang === "id" ? "id" : "en";
+						document
+							.querySelectorAll<HTMLElement>("[data-i18n]")
+							.forEach((el) => {
+								const key = el.dataset.i18n || "";
+								const entry = I18N[key];
+								if (!entry) return;
+								el.textContent = entry[normalized];
+							});
+						document
+							.querySelectorAll<HTMLInputElement>(
+								"[data-i18n-placeholder]",
+							)
+							.forEach((el) => {
+								const key = el.dataset.i18nPlaceholder || "";
+								const entry = I18N[key];
+								if (!entry) return;
+								el.placeholder = entry[normalized];
+							});
 
-      // Listen for storage changes (sync across tabs)
-      window.addEventListener('storage', (e) => {
-        if (e.key === 'siteLang' && e.newValue) {
-          document.documentElement.setAttribute('data-lang', e.newValue);
-          document.documentElement.setAttribute('lang', e.newValue === 'id' ? 'id' : 'en');
-          window.dispatchEvent(new CustomEvent('langChanged', { detail: { lang: e.newValue } }));
-        }
-      });
+						const demoText =
+							normalized === "id" ? "Demo Langsung" : "Live Demo";
+						const codeText =
+							normalized === "id" ? "Kode Sumber" : "Source Code";
 
-      // Ensure components receive initial language after DOM is ready
-      document.addEventListener('DOMContentLoaded', () => {
-        if (window.langUtils && typeof window.langUtils.setLang === 'function') {
-          window.langUtils.setLang(lang);
-        } else {
-          localStorage.setItem('siteLang', lang);
-          window.dispatchEvent(new CustomEvent('langChanged', { detail: { lang } }));
-        }
-      });
+						document
+							.querySelectorAll<HTMLElement>(".preview-btn")
+							.forEach((btn) => {
+								if (
+									btn.querySelector(
+										'[data-i18n="projects_live_demo"]',
+									)
+								)
+									return;
+								const textNode = Array.from(
+									btn.childNodes,
+								).find(
+									(n) =>
+										n.nodeType === Node.TEXT_NODE &&
+										(n.textContent || "").trim().length > 0,
+								);
+								if (textNode) {
+									textNode.textContent = ` ${demoText} `;
+								}
+							});
 
-    } catch (e) { /* ignore */ }
-  })();
-</script>
+						document
+							.querySelectorAll<HTMLElement>(".code-btn")
+							.forEach((btn) => {
+								if (
+									btn.querySelector(
+										'[data-i18n="projects_source_code"]',
+									)
+								)
+									return;
+								const textNode = Array.from(
+									btn.childNodes,
+								).find(
+									(n) =>
+										n.nodeType === Node.TEXT_NODE &&
+										(n.textContent || "").trim().length > 0,
+								);
+								if (textNode) {
+									textNode.textContent = ` ${codeText} `;
+								}
+							});
+					};
 
-		<link rel="stylesheet" href="/src/styles/variables.css">
-		
+					const saved = localStorage.getItem("siteLang");
+					const systemPref = (navigator.language || "").startsWith(
+						"id",
+					)
+						? "id"
+						: "en";
+					const lang = saved || systemPref || "en";
+
+					const applyLang = (l: string) => {
+						const normalized = l === "id" ? "id" : "en";
+						document.documentElement.setAttribute(
+							"data-lang",
+							normalized,
+						);
+						document.documentElement.setAttribute(
+							"lang",
+							normalized,
+						);
+						localStorage.setItem("siteLang", normalized);
+						applyI18n(normalized);
+						win.dispatchEvent(
+							new CustomEvent("langChanged", {
+								detail: { lang: normalized },
+							}),
+						);
+					};
+
+					applyLang(lang);
+
+					// Expose global helpers
+					win.langUtils = {
+						getCurrentLang: () =>
+							document.documentElement.getAttribute(
+								"data-lang",
+							) || "en",
+						setLang: (l: string) => applyLang(l),
+					};
+
+					// Sync across tabs
+					win.addEventListener("storage", (e: StorageEvent) => {
+						if (e.key === "siteLang" && e.newValue) {
+							applyLang(e.newValue);
+						}
+					});
+
+					document.addEventListener("DOMContentLoaded", () => {
+						applyI18n(
+							document.documentElement.getAttribute(
+								"data-lang",
+							) || "en",
+						);
+					});
+				} catch (e) {
+					/* ignore */
+				}
+			})();
+		</script>
+
+		<link rel="stylesheet" href="/src/styles/variables.css" />
+
 		<!-- Open Graph / Social Media Meta Tags -->
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content="https://riskyutm.dev" />
 		<meta property="og:image" content="/og-image.jpg" />
-		
+
 		<!-- Twitter Card Meta Tags -->
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
@@ -104,11 +488,11 @@ const { title = "Mohammad Halim Perdana - Web Developer", description = "Creativ
 	/* Theme Variables */
 	:root {
 		/* Colors */
-		--primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-		--primary-color: #667eea;
-		--secondary-color: #764ba2;
+		--primary-gradient: linear-gradient(135deg, #4ea5cf 0%, #358ab7 100%);
+		--primary-color: #4ea5cf;
+		--secondary-color: #358ab7;
 		--accent-color: #f59e0b;
-		
+
 		/* Transition */
 		--theme-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 	}
@@ -121,25 +505,25 @@ const { title = "Mohammad Halim Perdana - Web Developer", description = "Creativ
 		/* Use darker overlays for cards to avoid bright patches */
 		--bg-card: rgba(10, 10, 12, 0.6);
 		--bg-card-hover: rgba(10, 10, 12, 0.75);
-		
+
 		--text-primary: #ffffff;
 		--text-secondary: #e2e8f0;
 		--text-tertiary: #a0a0a0;
 		--text-muted: #8b8b8b;
-		
+
 		--border-primary: rgba(255, 255, 255, 0.06);
 		--border-secondary: rgba(255, 255, 255, 0.04);
-		--border-accent: rgba(102, 126, 234, 0.22);
-		
+		--border-accent: rgba(78, 165, 207, 0.22);
+
 		--shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.6);
 		--shadow-md: 0 10px 30px rgba(0, 0, 0, 0.6);
 		--shadow-lg: 0 30px 60px rgba(10, 10, 12, 0.6);
-		--shadow-accent: 0 8px 25px rgba(102, 126, 234, 0.18);
-		
+		--shadow-accent: 0 8px 25px rgba(78, 165, 207, 0.18);
+
 		/* Scrollbar */
 		--scrollbar-track: #0f0f13;
-		--scrollbar-thumb: linear-gradient(135deg, #667eea, #764ba2);
-		--scrollbar-thumb-hover: linear-gradient(135deg, #5a67d8, #6b46c1);
+		--scrollbar-thumb: linear-gradient(135deg, #4ea5cf, #358ab7);
+		--scrollbar-thumb-hover: linear-gradient(135deg, #3f95c2, #358ab7);
 	}
 
 	/* Light Theme */
@@ -149,25 +533,25 @@ const { title = "Mohammad Halim Perdana - Web Developer", description = "Creativ
 		--bg-tertiary: #f1f5f9;
 		--bg-card: rgba(255, 255, 255, 0.8);
 		--bg-card-hover: rgba(255, 255, 255, 0.95);
-		
+
 		--text-primary: #1a202c;
 		--text-secondary: #2d3748;
 		--text-tertiary: #4a5568;
 		--text-muted: #718096;
-		
+
 		--border-primary: rgba(0, 0, 0, 0.1);
 		--border-secondary: rgba(0, 0, 0, 0.05);
-		--border-accent: rgba(102, 126, 234, 0.4);
-		
+		--border-accent: rgba(78, 165, 207, 0.4);
+
 		--shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.08);
 		--shadow-md: 0 10px 30px rgba(0, 0, 0, 0.12);
-		--shadow-lg: 0 30px 60px rgba(102, 126, 234, 0.1);
-		--shadow-accent: 0 8px 25px rgba(102, 126, 234, 0.25);
-		
+		--shadow-lg: 0 30px 60px rgba(78, 165, 207, 0.1);
+		--shadow-accent: 0 8px 25px rgba(78, 165, 207, 0.25);
+
 		/* Scrollbar */
 		--scrollbar-track: #e2e8f0;
-		--scrollbar-thumb: linear-gradient(135deg, #667eea, #764ba2);
-		--scrollbar-thumb-hover: linear-gradient(135deg, #5a67d8, #6b46c1);
+		--scrollbar-thumb: linear-gradient(135deg, #4ea5cf, #358ab7);
+		--scrollbar-thumb-hover: linear-gradient(135deg, #3f95c2, #358ab7);
 	}
 
 	*,
@@ -187,10 +571,21 @@ const { title = "Mohammad Halim Perdana - Web Developer", description = "Creativ
 	body {
 		margin: 0;
 		padding: 0;
-		font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-		background: var(--bg-primary) !important; /* force dark bg to prevent flashes */
+		font-family:
+			"Inter",
+			system-ui,
+			-apple-system,
+			BlinkMacSystemFont,
+			"Segoe UI",
+			Roboto,
+			sans-serif;
+		background: var(
+			--bg-primary
+		) !important; /* force dark bg to prevent flashes */
 		min-height: 100vh;
-		color: var(--text-primary) !important; /* prefer primary text color for readability */
+		color: var(
+			--text-primary
+		) !important; /* prefer primary text color for readability */
 		line-height: 1.6;
 		overflow-x: hidden;
 		width: 100%;
@@ -226,12 +621,12 @@ const { title = "Mohammad Halim Perdana - Web Developer", description = "Creativ
 
 	/* Selection styling */
 	::selection {
-		background: rgba(102, 126, 234, 0.3);
+		background: rgba(78, 165, 207, 0.3);
 		color: var(--text-primary);
 	}
 
 	::-moz-selection {
-		background: rgba(102, 126, 234, 0.3);
+		background: rgba(78, 165, 207, 0.3);
 		color: var(--text-primary);
 	}
 
@@ -246,17 +641,39 @@ const { title = "Mohammad Halim Perdana - Web Developer", description = "Creativ
 		padding: 100px 0;
 	}
 
+	main.main-content {
+		width: 100%;
+		overflow: hidden;
+		position: relative;
+	}
+
+	main.main-content > * {
+		min-width: 0;
+	}
+
+	main.main-content :where(img, svg, video, canvas, iframe) {
+		max-width: 100%;
+		height: auto;
+	}
+
+	main.main-content :where(a, button) {
+		max-width: 100%;
+	}
+
 	.container {
 		max-width: 1200px;
 		margin: 0 auto;
 		padding: 0 2rem;
+		width: 100%;
+		overflow-x: hidden;
 	}
 
 	/* Theme transition animations */
 	*,
 	*::before,
 	*::after {
-		transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+		transition-property:
+			background-color, border-color, color, fill, stroke, box-shadow;
 		transition-duration: 0.3s;
 		transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 	}
@@ -318,7 +735,9 @@ const { title = "Mohammad Halim Perdana - Web Developer", description = "Creativ
 		}
 
 		.container {
-			padding: 0 1.5rem;
+			padding: 0 1rem;
+			width: 100%;
+			overflow-x: hidden;
 		}
 
 		.section-padding {
@@ -327,12 +746,62 @@ const { title = "Mohammad Halim Perdana - Web Developer", description = "Creativ
 	}
 
 	@media (max-width: 480px) {
+		html {
+			font-size: 13.5px;
+		}
+
 		.container {
-			padding: 0 1rem;
+			padding: 0 0.75rem;
+			width: 100%;
 		}
 
 		.section-padding {
 			padding: 60px 0;
+		}
+
+		main.main-content :where(
+			button,
+			.contact-btn,
+			.load-more-btn,
+			.preview-btn,
+			.code-btn,
+			.filter-btn,
+			.cta,
+			.cta-btn,
+			.back-btn,
+			.hire-btn
+		) {
+			min-height: 42px;
+		}
+	}
+
+	@media (max-width: 390px) {
+		html {
+			font-size: 13px;
+		}
+
+		.container {
+			padding: 0 0.6rem;
+			width: 100%;
+		}
+
+		.section-padding {
+			padding: 50px 0;
+		}
+	}
+
+	@media (max-width: 360px) {
+		html {
+			font-size: 12.5px;
+		}
+
+		.container {
+			padding: 0 0.55rem;
+			width: 100%;
+		}
+
+		.section-padding {
+			padding: 45px 0;
 		}
 	}
 
@@ -368,101 +837,113 @@ const { title = "Mohammad Halim Perdana - Web Developer", description = "Creativ
 </style>
 
 <script>
-  // Theme Management System
-  document.addEventListener('DOMContentLoaded', () => {
-    initializeTheme();
-    setupThemeToggle();
-    setupSystemThemeDetection();
-  });
+	// Theme Management System
+	document.addEventListener("DOMContentLoaded", () => {
+		initializeTheme();
+		setupThemeToggle();
+		setupSystemThemeDetection();
+	});
 
-  function initializeTheme() {
-    // Get saved theme or default to dark
-    const savedTheme = localStorage.getItem('theme') || 'dark';
-    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    
-    // Apply saved theme or respect system preference
-    const theme = savedTheme === 'system' ? (systemPrefersDark ? 'dark' : 'light') : savedTheme;
-    
-    document.documentElement.setAttribute('data-theme', theme);
-    updateThemeIcon(theme);
-  }
+	function initializeTheme() {
+		// Get saved theme or default to dark
+		const savedTheme = localStorage.getItem("theme") || "dark";
+		const systemPrefersDark = window.matchMedia(
+			"(prefers-color-scheme: dark)",
+		).matches;
 
-  function setupThemeToggle() {
-    const themeToggle = document.querySelector('.theme-toggle');
-    if (!themeToggle) return;
+		// Apply saved theme or respect system preference
+		const theme =
+			savedTheme === "system"
+				? systemPrefersDark
+					? "dark"
+					: "light"
+				: savedTheme;
 
-    themeToggle.addEventListener('click', () => {
-      const currentTheme = document.documentElement.getAttribute('data-theme');
-      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      
-      // Add transition class
-      document.body.classList.add('theme-transitioning');
-      
-      // Change theme
-      document.documentElement.setAttribute('data-theme', newTheme);
-      localStorage.setItem('theme', newTheme);
-      
-      // Update icon
-      updateThemeIcon(newTheme);
-      
-      // Remove transition class after animation
-      setTimeout(() => {
-        document.body.classList.remove('theme-transitioning');
-      }, 600);
-      
-      // Trigger theme change event
-      window.dispatchEvent(new CustomEvent('themeChanged', { 
-        detail: { theme: newTheme } 
-      }));
-    });
-  }
+		document.documentElement.setAttribute("data-theme", theme);
+		updateThemeIcon(theme);
+	}
 
-  function setupSystemThemeDetection() {
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    
-    mediaQuery.addEventListener('change', (e) => {
-      const savedTheme = localStorage.getItem('theme');
-      if (savedTheme === 'system' || !savedTheme) {
-        const newTheme = e.matches ? 'dark' : 'light';
-        document.documentElement.setAttribute('data-theme', newTheme);
-        updateThemeIcon(newTheme);
-      }
-    });
-  }
+	function setupThemeToggle() {
+		const themeToggle = document.querySelector(".theme-toggle");
+		if (!themeToggle) return;
 
-  function updateThemeIcon(theme) {
-    const themeToggle = document.querySelector('.theme-toggle');
-    if (!themeToggle) return;
+		themeToggle.addEventListener("click", () => {
+			const currentTheme =
+				document.documentElement.getAttribute("data-theme");
+			const newTheme = currentTheme === "dark" ? "light" : "dark";
 
-    const icon = themeToggle.querySelector('svg');
-    if (!icon) return;
+			// Add transition class
+			document.body.classList.add("theme-transitioning");
 
-    if (theme === 'dark') {
-      // Sun icon for light mode toggle
-      icon.innerHTML = `
+			// Change theme
+			document.documentElement.setAttribute("data-theme", newTheme);
+			localStorage.setItem("theme", newTheme);
+
+			// Update icon
+			updateThemeIcon(newTheme);
+
+			// Remove transition class after animation
+			setTimeout(() => {
+				document.body.classList.remove("theme-transitioning");
+			}, 600);
+
+			// Trigger theme change event
+			window.dispatchEvent(
+				new CustomEvent("themeChanged", {
+					detail: { theme: newTheme },
+				}),
+			);
+		});
+	}
+
+	function setupSystemThemeDetection() {
+		const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+		mediaQuery.addEventListener("change", (e) => {
+			const savedTheme = localStorage.getItem("theme");
+			if (savedTheme === "system" || !savedTheme) {
+				const newTheme = e.matches ? "dark" : "light";
+				document.documentElement.setAttribute("data-theme", newTheme);
+				updateThemeIcon(newTheme);
+			}
+		});
+	}
+
+	function updateThemeIcon(theme: string) {
+		const themeToggle = document.querySelector(".theme-toggle");
+		if (!themeToggle) return;
+
+		const icon = themeToggle.querySelector("svg");
+		if (!icon) return;
+
+		if (theme === "dark") {
+			// Sun icon for light mode toggle
+			icon.innerHTML = `
         <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2" fill="none"/>
         <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2"/>
       `;
-    } else {
-      // Moon icon for dark mode toggle
-      icon.innerHTML = `
+		} else {
+			// Moon icon for dark mode toggle
+			icon.innerHTML = `
         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="2" fill="none"/>
       `;
-    }
-  }
+		}
+	}
 
-  // Export theme utilities for other components
-  window.themeUtils = {
-    getCurrentTheme: () => document.documentElement.getAttribute('data-theme'),
-    setTheme: (theme) => {
-      document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem('theme', theme);
-      updateThemeIcon(theme);
-    },
-    toggleTheme: () => {
-      const currentTheme = document.documentElement.getAttribute('data-theme');
-      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      window.themeUtils.setTheme(newTheme);
-    }
-  };
+	// Export theme utilities for other components
+	(window as any).themeUtils = {
+		getCurrentTheme: () =>
+			document.documentElement.getAttribute("data-theme"),
+		setTheme: (theme: string) => {
+			document.documentElement.setAttribute("data-theme", theme);
+			localStorage.setItem("theme", theme);
+			updateThemeIcon(theme);
+		},
+		toggleTheme: () => {
+			const currentTheme =
+				document.documentElement.getAttribute("data-theme");
+			const newTheme = currentTheme === "dark" ? "light" : "dark";
+			(window as any).themeUtils.setTheme(newTheme);
+		},
+	};
 </script>

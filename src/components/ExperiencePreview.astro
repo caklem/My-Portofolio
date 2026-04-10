@@ -1,0 +1,214 @@
+---
+---
+
+<section id="experience-home" class="experience-home">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">
+        <span class="lang-id">Highlight Pengalaman</span>
+        <span class="lang-en">Experience Highlights</span>
+      </p>
+      <h2>
+        <span class="lang-id">Pengalaman Kerja</span>
+        <span class="lang-en">Work Experience</span>
+      </h2>
+      <p class="desc">
+        <span class="lang-id">Ringkasan singkat perjalanan profesional saya. Detail lengkap tersedia di halaman Experience.</span>
+        <span class="lang-en">A quick summary of my professional journey. Full details are available on the Experience page.</span>
+      </p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <p class="period">Nov 2025 - May 2026</p>
+        <h3>Web Developer Intern (Kemnaker) - CV. Kurnia Jaya Teknik</h3>
+        <p class="summary lang-id">Membangun company profile dengan Next.js dan sistem administrasi internal Laravel + Vue.js dengan multi-role access.</p>
+        <p class="summary lang-en">Built a company profile with Next.js and an internal Laravel + Vue.js admin system with multi-role access.</p>
+      </article>
+
+      <article class="card">
+        <p class="period">Feb 2025 - Present</p>
+        <h3>Freelance Fullstack Web Developer</h3>
+        <p class="summary lang-id">Mengembangkan aplikasi web klien, website responsif, serta platform top-up Roblox dengan integrasi API dan transaksi aman.</p>
+        <p class="summary lang-en">Developing client web applications, responsive websites, and a Roblox top-up platform with API integration and secure transactions.</p>
+      </article>
+    </div>
+
+    <div class="cta-wrap">
+      <a href="/experience" class="cta-btn">
+        <span class="lang-id">Lihat Semua Pengalaman</span>
+        <span class="lang-en">View All Experiences</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .experience-home {
+    background: linear-gradient(180deg, #f4fbff 0%, #ebf7fe 100%);
+    padding: 90px 0;
+    border-top: 1px solid #d9ecf7;
+    border-bottom: 1px solid #d9ecf7;
+  }
+
+  .experience-home .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .experience-home .section-head {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .experience-home .eyebrow {
+    margin: 0;
+    color: #358ab7;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+
+  .experience-home h2 {
+    margin: 0.55rem 0;
+    color: #0f172a;
+    font-size: clamp(1.9rem, 3.8vw, 2.6rem);
+  }
+
+  .experience-home .desc {
+    margin: 0 auto;
+    max-width: 700px;
+    color: #334155;
+    line-height: 1.65;
+  }
+
+  .experience-home .cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .experience-home .card {
+    background: #ffffff;
+    border: 1px solid #bfdbfe;
+    border-radius: 14px;
+    padding: 1rem 1.1rem;
+    box-shadow: 0 10px 24px rgba(78, 165, 207, 0.1);
+  }
+
+  .experience-home .period {
+    margin: 0;
+    color: #358ab7;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .experience-home h3 {
+    margin: 0.45rem 0 0.55rem;
+    color: #0f172a;
+    font-size: 1.02rem;
+    line-height: 1.45;
+  }
+
+  .experience-home .summary {
+    margin: 0;
+    color: #334155;
+    line-height: 1.6;
+  }
+
+  .experience-home .cta-wrap {
+    margin-top: 1.3rem;
+    text-align: center;
+  }
+
+  .experience-home .cta-btn {
+    display: inline-flex;
+    text-decoration: none;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(135deg, #4ea5cf, #358ab7);
+    border-radius: 11px;
+    padding: 0.75rem 1rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.35;
+  }
+
+  .experience-home .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 20px rgba(53, 138, 183, 0.24);
+  }
+
+  .experience-home .lang-id,
+  .experience-home .lang-en {
+    display: none;
+  }
+
+  html[data-lang="id"] .experience-home .lang-id {
+    display: inline;
+  }
+
+  html[data-lang="id"] .experience-home .summary.lang-id {
+    display: block;
+  }
+
+  html[data-lang="en"] .experience-home .lang-en {
+    display: inline;
+  }
+
+  html[data-lang="en"] .experience-home .summary.lang-en {
+    display: block;
+  }
+
+  @media (max-width: 900px) {
+    .experience-home .cards {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .experience-home .container {
+      padding: 0 1rem;
+    }
+
+    .experience-home {
+      padding: 70px 0;
+    }
+
+    .experience-home .card {
+      padding: 0.95rem;
+    }
+
+    .experience-home h3 {
+      font-size: 0.98rem;
+    }
+
+    .experience-home .cta-btn {
+      width: 100%;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0.72rem 0.95rem;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .experience-home {
+      padding: 60px 0;
+    }
+
+    .experience-home .cta-btn {
+      width: 100%;
+      justify-content: center;
+      font-size: 0.9rem;
+      padding: 0.68rem 0.8rem;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .experience-home .cta-btn {
+      font-size: 0.84rem;
+      min-height: 44px;
+    }
+  }
+</style>

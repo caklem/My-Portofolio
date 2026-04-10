@@ -1,0 +1,590 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import { projects, type ProjectDetail } from "../../data/projects";
+
+export function getStaticPaths() {
+    return projects.map((project) => ({
+        params: { slug: project.slug },
+        props: { project },
+    }));
+}
+
+interface Props {
+    project: ProjectDetail;
+}
+
+const { project } = Astro.props as Props;
+---
+
+<Layout
+    title={`${project.title} | Project Detail`}
+    description={project.shortDescription}
+>
+    <Header />
+    <main class="project-detail-page">
+        <section class="detail-hero">
+            <div class="container">
+                <a href="/#projects" class="back-link"
+                    >← <span data-i18n="detail_back_to_projects"
+                        >Kembali ke daftar project</span
+                    ></a
+                >
+
+                <div class="hero-grid">
+                    <div class="hero-copy">
+                        <p class="eyebrow" data-i18n="detail_eyebrow">
+                            Project Detail
+                        </p>
+                        <h1>{project.title}</h1>
+                        <p class="lead">{project.longDescription}</p>
+
+                        <div class="meta-row">
+                            <span>{project.type}</span>
+                            <span>{project.duration}</span>
+                        </div>
+
+                        <div class="action-row">
+                            {
+                                project.liveUrl && (
+                                    <a
+                                        class="cta primary"
+                                        href={project.liveUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        <span data-i18n="detail_view_website">
+                                            Lihat Website
+                                        </span>
+                                    </a>
+                                )
+                            }
+                            {
+                                project.codeUrl && (
+                                    <a
+                                        class="cta"
+                                        href={project.codeUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        <span data-i18n="detail_view_source_code">
+                                            Lihat Source Code
+                                        </span>
+                                    </a>
+                                )
+                            }
+                        </div>
+
+                        <p class="repo-note">
+                            {
+                                project.liveUrl ? (
+                                    <span data-i18n="detail_repo_note_with_live">
+                                        Beberapa project lain belum di-deploy.
+                                        Untuk versi yang lebih lengkap, cek
+                                        GitHub profile saya:
+                                    </span>
+                                ) : (
+                                    <span data-i18n="detail_repo_note_without_live">
+                                        Project ini belum di-deploy. Untuk
+                                        detail dan update terbarunya, cek GitHub
+                                        profile saya:
+                                    </span>
+                                )
+                            }
+                            <a
+                                href="https://github.com/caklem"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                github.com/caklem
+                            </a>
+                        </p>
+
+                        <div class="hero-media">
+                            <img
+                                src={project.image}
+                                alt={project.title}
+                                loading="lazy"
+                            />
+                        </div>
+
+                        <div class="detail-body">
+                            <article class="detail-card">
+                                <h2 data-i18n="detail_tech_title">Teknologi</h2>
+                                <div class="chip-wrap">
+                                    {
+                                        project.stack.map((item) => (
+                                            <span class="chip">{item}</span>
+                                        ))
+                                    }
+                                </div>
+                            </article>
+
+                            <article class="detail-card">
+                                <h2 data-i18n="detail_highlights_title">
+                                    Poin Utama
+                                </h2>
+                                <ul>
+                                    {
+                                        project.highlights.map((point) => (
+                                            <li>{point}</li>
+                                        ))
+                                    }
+                                </ul>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</Layout>
+
+<style>
+    :global(html),
+    :global(body) {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(78, 165, 207, 0.42) rgba(239, 246, 255, 0.72);
+    }
+
+    :global(::-webkit-scrollbar) {
+        width: 10px;
+        height: 10px;
+    }
+
+    :global(::-webkit-scrollbar-track) {
+        background: rgba(239, 246, 255, 0.75);
+        border-radius: 999px;
+    }
+
+    :global(::-webkit-scrollbar-thumb) {
+        background: linear-gradient(180deg, #7fbfdd, #5eaad0);
+        border-radius: 999px;
+        border: 2px solid rgba(239, 246, 255, 0.88);
+    }
+
+    :global(::-webkit-scrollbar-thumb:hover) {
+        background: linear-gradient(180deg, #6fb4d6, #4ea5cf);
+    }
+
+    .project-detail-page {
+        min-height: 100vh;
+        background: #ffffff;
+        color: #0f172a;
+        padding: 6.5rem 0 4rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .project-detail-page::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(
+                circle at 12% 18%,
+                rgba(59, 130, 246, 0.12) 0 18%,
+                transparent 19%
+            ),
+            radial-gradient(
+                circle at 86% 82%,
+                rgba(96, 165, 250, 0.11) 0 14%,
+                transparent 15%
+            ),
+            linear-gradient(
+                180deg,
+                rgba(239, 246, 255, 0.55),
+                rgba(239, 246, 255, 0)
+            );
+        pointer-events: none;
+        z-index: 0;
+        animation: detail-bg-float 18s ease-in-out infinite alternate;
+    }
+
+    .project-detail-page::after {
+        content: "";
+        position: absolute;
+        inset: -16%;
+        background-image:
+            linear-gradient(rgba(37, 99, 235, 0.045) 1px, transparent 1px),
+            linear-gradient(
+                90deg,
+                rgba(37, 99, 235, 0.045) 1px,
+                transparent 1px
+            );
+        background-size: 50px 50px;
+        opacity: 0.26;
+        pointer-events: none;
+        z-index: 0;
+        animation: detail-grid-drift 28s linear infinite;
+    }
+
+    .project-detail-page > * {
+        position: relative;
+        z-index: 1;
+    }
+
+    @keyframes detail-bg-float {
+        0% {
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+        100% {
+            transform: translate3d(1.2%, -1.1%, 0) scale(1.04);
+        }
+    }
+
+    @keyframes detail-grid-drift {
+        0% {
+            transform: translate3d(0, 0, 0);
+        }
+        100% {
+            transform: translate3d(50px, 50px, 0);
+        }
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 1.25rem;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-bottom: 1.5rem;
+        color: #1e3a8a;
+        text-decoration: none;
+        font-weight: 600;
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 999px;
+        padding: 0.4rem 0.85rem;
+    }
+
+    .hero-grid {
+        display: flex;
+        justify-content: center;
+    }
+
+    .hero-copy,
+    .detail-card {
+        border: 1px solid #dbeafe;
+        background: #ffffff;
+        border-radius: 18px;
+        backdrop-filter: none;
+    }
+
+    .hero-copy {
+        padding: 1.4rem;
+        width: 100%;
+        max-width: 980px;
+    }
+
+    .eyebrow {
+        text-transform: uppercase;
+        font-size: 0.74rem;
+        letter-spacing: 1.3px;
+        color: #1d4ed8;
+        margin-bottom: 0.45rem;
+        font-weight: 700;
+    }
+
+    h1 {
+        margin: 0 0 0.8rem;
+        font-size: clamp(1.6rem, 4vw, 2.6rem);
+        line-height: 1.2;
+    }
+
+    .lead {
+        color: #334155;
+        line-height: 1.75;
+        margin-bottom: 1rem;
+    }
+
+    .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .meta-row span {
+        padding: 0.33rem 0.7rem;
+        border-radius: 999px;
+        border: 1px solid #bfdbfe;
+        background: #eff6ff;
+        font-size: 0.84rem;
+        color: #1e3a8a;
+    }
+
+    .action-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+    }
+
+    .cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        padding: 0.6rem 1rem;
+        border-radius: 10px;
+        border: 1px solid #93c5fd;
+        color: #1e3a8a;
+        font-weight: 600;
+        transition:
+            transform 0.2s ease,
+            box-shadow 0.2s ease;
+        background: #ffffff;
+    }
+
+    .cta.primary {
+        background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        border-color: transparent;
+        color: #ffffff;
+    }
+
+    .cta:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(37, 99, 235, 0.18);
+    }
+
+    .repo-note {
+        margin: 0.9rem 0 0;
+        color: #475569;
+        font-size: 0.92rem;
+        line-height: 1.6;
+    }
+
+    .repo-note a {
+        color: #1d4ed8;
+        font-weight: 700;
+        margin-left: 0.25rem;
+        text-decoration: none;
+    }
+
+    .repo-note a:hover {
+        text-decoration: underline;
+    }
+
+    .hero-media {
+        margin-top: 1rem;
+        padding: 0.8rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background: #eff6ff;
+        border-radius: 14px;
+        border: 1px solid #dbeafe;
+    }
+
+    .hero-media img {
+        width: 100%;
+        height: auto;
+        min-height: unset;
+        aspect-ratio: 16 / 9;
+        object-fit: contain;
+        object-position: center;
+        border-radius: 12px;
+        background: #ffffff;
+        border: 1px solid #bfdbfe;
+    }
+
+    .detail-body {
+        margin-top: 1.5rem;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+
+    .detail-card {
+        padding: 1rem 0;
+        margin-bottom: 0;
+        border: none;
+        border-top: 1px solid #e2e8f0;
+        border-radius: 0;
+        background: transparent;
+        backdrop-filter: none;
+    }
+
+    .detail-card h2 {
+        margin: 0 0 0.8rem;
+        font-size: 1.15rem;
+    }
+
+    .chip-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .chip {
+        border-radius: 999px;
+        padding: 0.35rem 0.7rem;
+        border: 1px solid #bfdbfe;
+        background: #eff6ff;
+        color: #1e40af;
+        font-size: 0.82rem;
+        font-weight: 600;
+    }
+
+    ul {
+        padding-left: 1.1rem;
+        margin: 0;
+    }
+
+    li {
+        color: #334155;
+        margin-bottom: 0.45rem;
+        line-height: 1.6;
+    }
+
+    @media (min-width: 1024px) {
+        .hero-copy {
+            padding: 2rem;
+        }
+
+        .lead {
+            font-size: 1.08rem;
+        }
+
+        .hero-media {
+            margin-top: 1.4rem;
+            padding: 1rem;
+        }
+
+        .hero-media img {
+            max-height: 520px;
+        }
+
+        .detail-body {
+            margin-top: 1.8rem;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.4rem;
+        }
+
+        .detail-card {
+            padding-top: 1.2rem;
+        }
+    }
+
+    @media (max-width: 900px) {
+        .project-detail-page {
+            padding-top: 5.8rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .project-detail-page {
+            padding: 5.6rem 0 2.8rem;
+        }
+
+        .container {
+            padding: 0 1rem;
+        }
+
+        .hero-copy {
+            padding: 1.1rem;
+        }
+
+        .action-row {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .cta {
+            width: 100%;
+            min-height: 44px;
+            padding: 0.7rem 0.95rem;
+            font-size: 0.9rem;
+        }
+
+        .repo-note {
+            font-size: 0.88rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .container {
+            padding: 0 0.75rem;
+        }
+
+        .hero-copy {
+            padding: 0.95rem;
+            border-radius: 14px;
+        }
+
+        h1 {
+            font-size: clamp(1.45rem, 7vw, 1.9rem);
+        }
+
+        .lead {
+            font-size: 0.94rem;
+            line-height: 1.65;
+        }
+
+        .back-link {
+            width: 100%;
+            text-align: center;
+            min-height: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .meta-row span {
+            font-size: 0.78rem;
+        }
+
+        .chip {
+            font-size: 0.76rem;
+        }
+    }
+
+    @media (max-width: 390px) {
+        .container {
+            padding: 0 0.6rem;
+        }
+
+        h1 {
+            font-size: clamp(1.35rem, 7.5vw, 1.75rem);
+        }
+
+        .cta {
+            font-size: 0.82rem;
+            min-height: 40px;
+            padding: 0.6rem 0.8rem;
+        }
+
+        .back-link {
+            min-height: 40px;
+            font-size: 0.82rem;
+        }
+
+        .repo-note {
+            font-size: 0.82rem;
+        }
+    }
+
+    @media (max-width: 360px) {
+        .container {
+            padding: 0 0.55rem;
+        }
+
+        .hero-copy {
+            padding: 0.85rem;
+        }
+
+        .cta {
+            font-size: 0.76rem;
+            min-height: 38px;
+        }
+
+        .back-link {
+            min-height: 38px;
+            font-size: 0.76rem;
+        }
+    }
+</style>
