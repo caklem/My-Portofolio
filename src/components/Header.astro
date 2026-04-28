@@ -6,7 +6,8 @@ const isExperiencePage = pathname === "/experience";
 const detailProjectHref = pathname.startsWith("/projects/")
   ? pathname
   : "/projects/sipark";
-const homeHref = (section: string) => (isHomePage ? `#${section}` : `/#${section}`);
+const homeHref = (section: string) =>
+  isHomePage ? `#${section}` : `/#${section}`;
 const homeLinkClass = `nav-link${isHomePage ? " active" : ""}`;
 const aboutLinkClass = `nav-link${isHomePage && Astro.url.hash === "#about" ? " active" : ""}`;
 const experienceLinkClass = `nav-link${isExperiencePage ? " active" : ""}`;
@@ -21,17 +22,37 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
     <div class="nav-wrapper">
       <div class="logo">
         <div class="logo-icon">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 2L2 7l10 5 10-5-10-5z" fill="url(#gradient1)"/>
-            <path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="url(#gradient2)" stroke-width="2" fill="none"/>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path d="M12 2L2 7l10 5 10-5-10-5z" fill="url(#gradient1)"></path>
+            <path
+              d="M2 17l10 5 10-5M2 12l10 5 10-5"
+              stroke="url(#gradient2)"
+              stroke-width="2"
+              fill="none"></path>
             <defs>
-              <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#4ea5cf"/>
-                <stop offset="100%" style="stop-color:#358ab7"/>
+              <linearGradient
+                id="gradient1"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
+                <stop offset="0%" style="stop-color:#4ea5cf"></stop>
+                <stop offset="100%" style="stop-color:#358ab7"></stop>
               </linearGradient>
-              <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#4ea5cf"/>
-                <stop offset="100%" style="stop-color:#358ab7"/>
+              <linearGradient
+                id="gradient2"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
+                <stop offset="0%" style="stop-color:#4ea5cf"></stop>
+                <stop offset="100%" style="stop-color:#358ab7"></stop>
               </linearGradient>
             </defs>
           </svg>
@@ -43,20 +64,44 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
       </div>
 
       <nav class="nav">
-        <a href={homeHref("home")} class={homeLinkClass} data-i18n="header_home">Home</a>
-        <a href={homeHref("about")} class={aboutLinkClass} data-i18n="header_about">About</a>
-        <a href="/experience" class={experienceLinkClass} data-i18n="header_experience">Experience</a>
+        <a href={homeHref("home")} class={homeLinkClass} data-i18n="header_home"
+          >Home</a
+        >
+        <a
+          href={homeHref("about")}
+          class={aboutLinkClass}
+          data-i18n="header_about">About</a
+        >
+        <a
+          href="/experience"
+          class={experienceLinkClass}
+          data-i18n="header_experience">Experience</a
+        >
         <div class="nav-item has-submenu">
-          <a href={homeHref("projects")} class={projectsLinkClass} data-i18n="header_projects">Projects</a>
+          <a
+            href={homeHref("projects")}
+            class={projectsLinkClass}
+            data-i18n="header_projects">Projects</a
+          >
           <div class="submenu" aria-label="Projects submenu">
-            <a href={detailProjectHref} class={detailSubmenuClass} data-i18n="header_project_detail"
-              >Detail Project</a
+            <a
+              href={detailProjectHref}
+              class={detailSubmenuClass}
+              data-i18n="header_project_detail">Detail Project</a
             >
           </div>
         </div>
-        <a href={homeHref("skills")} class={skillsLinkClass} data-i18n="header_skills">Skills</a>
-        <a href={homeHref("contact")} class={contactLinkClass} data-i18n="header_contact">Contact</a>
-        
+        <a
+          href={homeHref("skills")}
+          class={skillsLinkClass}
+          data-i18n="header_skills">Skills</a
+        >
+        <a
+          href={homeHref("contact")}
+          class={contactLinkClass}
+          data-i18n="header_contact">Contact</a
+        >
+
         <!-- Mobile-only elements -->
         <!-- <div class="mobile-only-section">
           <a href="#contact" class="mobile-hire-btn">
@@ -78,30 +123,63 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
       <div class="nav-actions">
         <!-- Global Language Selector -->
         <div class="global-lang-wrap">
-          <button class="global-lang" aria-label="Change language" aria-expanded="false">
+          <button
+            class="global-lang"
+            aria-label="Change language"
+            aria-expanded="false"
+          >
             <!-- simple globe icon -->
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M12 2a10 10 0 100 20 10 10 0 000-20z" stroke="currentColor" stroke-width="1.2"/>
-              <path d="M2 12h20" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-              <path d="M12 2c2.5 4 2.5 12 0 16M12 2c-2.5 4-2.5 12 0 16" stroke="currentColor" stroke-width="0.8" stroke-linecap="round"/>
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2a10 10 0 100 20 10 10 0 000-20z"
+                stroke="currentColor"
+                stroke-width="1.2"></path>
+              <path
+                d="M2 12h20"
+                stroke="currentColor"
+                stroke-width="1.2"
+                stroke-linecap="round"></path>
+              <path
+                d="M12 2c2.5 4 2.5 12 0 16M12 2c-2.5 4-2.5 12 0 16"
+                stroke="currentColor"
+                stroke-width="0.8"
+                stroke-linecap="round"></path>
             </svg>
             <span class="lang-label">EN</span>
           </button>
 
           <div class="lang-menu" role="menu" aria-hidden="true">
-            <button class="global-lang-btn" role="menuitem" data-lang="en">English</button>
-            <button class="global-lang-btn" role="menuitem" data-lang="id">Bahasa</button>
+            <button class="global-lang-btn" role="menuitem" data-lang="en"
+              >English</button
+            >
+            <button class="global-lang-btn" role="menuitem" data-lang="id"
+              >Bahasa</button
+            >
           </div>
         </div>
-        
+
         <a href={homeHref("contact")} class="hire-btn">
           <span data-i18n="header_hire">Hire Me</span>
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2"/>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M5 12h14M12 5l7 7-7 7"
+              stroke="currentColor"
+              stroke-width="2"></path>
           </svg>
         </a>
       </div>
-      
+
       <div class="hamburger">
         <span></span>
         <span></span>
@@ -152,7 +230,7 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
     position: relative;
     width: 100%;
     min-width: 0;
-    overflow: hidden;
+    overflow: visible;
     gap: 1.5rem;
   }
 
@@ -208,6 +286,7 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
     gap: 2rem;
     flex: 1;
     justify-content: center;
+    min-width: 0;
   }
 
   .nav-item {
@@ -229,7 +308,9 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
     padding: 0.4rem;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease;
     z-index: 10001;
   }
 
@@ -276,7 +357,7 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
   }
 
   .nav-link::after {
-    content: '';
+    content: "";
     position: absolute;
     bottom: -8px;
     left: 0;
@@ -298,31 +379,123 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
     flex-shrink: 0;
     margin-left: 0.5rem;
     min-width: 0;
+    position: relative;
+    z-index: 10002;
   }
 
-
-
   /* Global language selector */
-  .global-lang-wrap { position: relative; display: inline-flex; align-items: center; }
-  .global-lang { display: inline-flex; gap: 0.4rem; align-items: center; padding: 0.28rem 0.45rem; border-radius: 8px; background: #ffffff; border: 1px solid var(--header-border); color: var(--header-text); cursor: pointer; min-width: 44px; min-height: 44px; justify-content: center; }
-  .global-lang svg { width: 16px; height: 16px; display: block; }
-  .global-lang .lang-label { font-weight: 700; font-size: 0.75rem; letter-spacing: 0.5px; display: inline-block; margin-left: 0.25rem; }
-  .global-lang[aria-expanded="true"] { background: var(--header-soft); color: var(--header-accent-strong); box-shadow: 0 8px 20px rgba(78, 165, 207, 0.18); }
+  .global-lang-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    z-index: 10003;
+  }
+  .global-lang {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    padding: 0.28rem 0.45rem;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid var(--header-border);
+    color: var(--header-text);
+    cursor: pointer;
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+  .global-lang svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
+  .global-lang .lang-label {
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    display: inline-block;
+    margin-left: 0.25rem;
+  }
+  .global-lang[aria-expanded="true"] {
+    background: var(--header-soft);
+    color: var(--header-accent-strong);
+    box-shadow: 0 8px 20px rgba(78, 165, 207, 0.18);
+  }
 
-  .lang-menu { position: absolute; right: 0; top: calc(100% + 6px); background: #ffffff; border: 1px solid var(--header-border); padding: 0.4rem; border-radius: 8px; display: none; min-width: 120px; z-index: 10000; box-shadow: 0 10px 28px rgba(78, 165, 207, 0.16); }
-  .lang-menu[aria-hidden="false"] { display: block; }
-  .global-lang-btn { display: block; width: 100%; text-align: left; padding: 0.6rem 0.8rem; background: transparent; border: none; color: var(--header-text); cursor: pointer; border-radius: 6px; min-height: 44px; display: flex; align-items: center; }
-  .global-lang-btn:hover { background: var(--header-soft); color: var(--header-accent-strong); }
-  .global-lang-btn[aria-pressed="true"] { font-weight: 700; color: var(--header-accent-strong); }
+  .lang-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    background: #ffffff;
+    border: 1px solid var(--header-border);
+    padding: 0.4rem;
+    border-radius: 8px;
+    display: none;
+    min-width: 120px;
+    z-index: 10004;
+    box-shadow: 0 10px 28px rgba(78, 165, 207, 0.16);
+  }
+  .lang-menu[aria-hidden="false"] {
+    display: block;
+  }
+  .global-lang-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.6rem 0.8rem;
+    background: transparent;
+    border: none;
+    color: var(--header-text);
+    cursor: pointer;
+    border-radius: 6px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .global-lang-btn:hover {
+    background: var(--header-soft);
+    color: var(--header-accent-strong);
+  }
+  .global-lang-btn[aria-pressed="true"] {
+    font-weight: 700;
+    color: var(--header-accent-strong);
+  }
 
   /* Responsive: hide language label on small screens to save space */
   @media (max-width: 768px) {
-    .global-lang .lang-label { display: none; }
+    .global-lang .lang-label {
+      display: none;
+    }
   }
 
   /* Slightly reduce nav-actions gap on smaller screens */
   @media (max-width: 1060px) {
-    .nav-actions { gap: 0.6rem; }
+    .nav-actions {
+      gap: 0.6rem;
+    }
+  }
+
+  /* Collapse nav earlier so tablet widths remain clickable and tidy */
+  @media (max-width: 1024px) {
+    .hamburger {
+      display: flex;
+    }
+
+    .nav {
+      display: none;
+    }
+
+    .hire-btn {
+      display: none;
+    }
+
+    .nav-wrapper {
+      gap: 0.75rem;
+    }
+
+    .logo {
+      max-width: calc(100% - 120px);
+    }
   }
 
   .hire-btn {
@@ -330,7 +503,11 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
     align-items: center;
     gap: 0.5rem;
     padding: 0.75rem 1.5rem;
-    background: linear-gradient(135deg, var(--header-accent), var(--header-accent-strong));
+    background: linear-gradient(
+      135deg,
+      var(--header-accent),
+      var(--header-accent-strong)
+    );
     color: #ffffff;
     text-decoration: none;
     border-radius: 25px;
@@ -343,7 +520,7 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
   }
 
   .hire-btn::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     left: -100%;
@@ -407,116 +584,16 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
     transform: rotate(-45deg) translate(6px, -6px);
   }
 
-  /* Mobile Styles - Desktop navigation remains unchanged */
-  @media (max-width: 768px) {
-    .container {
-      padding: 0 1rem;
-    }
-
-    .nav-actions {
-      gap: 0.3rem;
-      margin-left: auto;
-      margin-right: 0.15rem;
-    }
-
-    .global-lang,
+  /* Responsive mobile sidebar for smaller screens */
+  @media (max-width: 480px) {
     .hamburger {
-      width: 44px;
-      height: 44px;
-      padding: 0 !important;
-      min-width: 44px;
-      min-height: 44px;
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      display: flex;
     }
 
-    .global-lang svg {
-      width: 14px;
-      height: 14px;
-    }
-
-    .hamburger span {
-      width: 16px;
-      height: 2px;
-    }
-
-    /* Hide desktop navigation on mobile */
     .nav {
       display: none;
     }
 
-    /* Show hamburger on mobile */
-    .hamburger {
-      display: flex;
-    }
-
-    /* Hide desktop hire button on mobile */
-    .nav-actions .hire-btn {
-      display: none !important;
-    }
-
-    .nav-wrapper {
-      padding: 0.65rem 0;
-      gap: 0.35rem;
-      justify-content: flex-start;
-    }
-
-    .logo {
-      font-size: 1rem;
-      gap: 0.5rem;
-      flex: 0 1 auto;
-      max-width: calc(100% - 88px);
-    }
-
-    .logo-text {
-      max-width: 130px;
-      font-size: 0.9rem;
-      flex-shrink: 1;
-    }
-
-    .logo-icon {
-      width: 26px;
-      height: 26px;
-      flex-shrink: 0;
-    }
-
-    .submenu {
-      position: static;
-      transform: none;
-      opacity: 1;
-      visibility: visible;
-      background: transparent;
-      border: 0;
-      box-shadow: none;
-      padding: 0;
-      margin-top: 0.4rem;
-    }
-
-    .submenu-link {
-      display: none;
-    }
-
-    .nav.mobile-open .submenu-link {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: min(90vw, 360px);
-      margin: 6px auto 0;
-      padding: 14px 22px;
-      font-size: 1rem;
-      color: var(--text-primary);
-      background: var(--bg-card);
-      border: 1px solid var(--border-secondary);
-      border-radius: 14px;
-      text-align: center;
-    }
-  }
-
-  /* Responsive mobile sidebar for smaller screens */
-  @media (max-width: 480px) {
     .container {
       padding: 0 0.75rem;
     }
@@ -565,17 +642,17 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
       width: min(92vw, 300px);
       max-width: 92%;
     }
-    
+
     .nav.mobile-open .nav-link {
       font-size: 1rem;
       padding: 16px 28px;
     }
-    
+
     .nav.mobile-open .mobile-hire-btn {
       padding: 18px 28px;
       font-size: 1.1rem;
     }
-    
+
     .nav.mobile-open .mobile-close-btn {
       padding: 14px 20px;
       font-size: 0.9rem;
@@ -583,6 +660,14 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
   }
 
   @media (max-width: 390px) {
+    .hamburger {
+      display: flex;
+    }
+
+    .nav {
+      display: none;
+    }
+
     .container {
       padding: 0 0.6rem;
     }
@@ -601,10 +686,10 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
 
     .global-lang,
     .hamburger {
-      width: 40px;
-      height: 40px;
-      min-width: 40px;
-      min-height: 40px;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
       border-radius: 6px;
     }
 
@@ -642,16 +727,24 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
   }
 
   @media (max-width: 360px) {
+    .hamburger {
+      display: flex;
+    }
+
+    .nav {
+      display: none;
+    }
+
     .container {
       padding: 0 0.55rem;
     }
 
     .global-lang,
     .hamburger {
-      width: 40px;
-      height: 40px;
-      min-width: 40px;
-      min-height: 40px;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
     }
 
     .logo-icon {
@@ -695,30 +788,30 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
     .nav.mobile-open {
       padding: 60px 20px 20px 20px;
     }
-    
+
     .nav.mobile-open::after {
       top: 70px;
       font-size: 0.8rem;
     }
-    
+
     .nav.mobile-open .nav-link {
       padding: 12px 24px;
       margin: 4px 0;
       font-size: 1rem;
       width: min(86vw, 300px);
     }
-    
+
     .nav.mobile-open .mobile-hire-btn {
       padding: 14px 24px;
       font-size: 1rem;
       width: min(86vw, 300px);
     }
-    
+
     .nav.mobile-open .mobile-close-btn {
       padding: 12px 20px;
       width: min(86vw, 300px);
     }
-    
+
     .nav.mobile-open .mobile-only-section {
       gap: 15px;
       margin-top: 20px;
@@ -727,6 +820,18 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
 
   /* Mobile Navigation (when hamburger is clicked) - only on small screens */
   @media (max-width: 768px) {
+    .hamburger {
+      display: flex;
+    }
+
+    .nav {
+      display: none;
+    }
+
+    .hire-btn {
+      display: none;
+    }
+
     .nav.mobile-open {
       display: flex;
       position: fixed;
@@ -735,7 +840,11 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
       width: 100vw;
       height: 100vh;
       flex-direction: column;
-      background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      background: linear-gradient(
+        135deg,
+        var(--bg-primary) 0%,
+        var(--bg-secondary) 100%
+      );
       backdrop-filter: blur(30px);
       padding: 0;
       z-index: 9999;
@@ -751,7 +860,9 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
     }
 
     /* Ensure mobile close button hidden on desktop by default */
-    .mobile-close-btn { display: none !important; }
+    .mobile-close-btn {
+      display: none !important;
+    }
 
     /* Show mobile-only elements in mobile sidebar */
     .nav.mobile-open .mobile-only-section {
@@ -766,7 +877,7 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
 
   /* Professional mobile navigation header */
   .nav.mobile-open::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     left: 0;
@@ -781,7 +892,7 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
 
   /* Welcome message */
   .nav.mobile-open::after {
-    content: 'Navigate to any section';
+    content: "Navigate to any section";
     position: absolute;
     top: 90px;
     left: 50%;
@@ -821,13 +932,18 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
 
   /* Hover effects for navigation links */
   .nav.mobile-open .nav-link::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(78, 165, 207, 0.1), transparent);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(78, 165, 207, 0.1),
+      transparent
+    );
     transition: left 0.5s ease;
   }
 
@@ -879,13 +995,18 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
   }
 
   .mobile-hire-btn::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(45deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0) 100%);
+    background: linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.1) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
     transform: translateX(-100%);
     transition: transform 0.6s ease;
   }
@@ -961,7 +1082,7 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: rgba(255,255,255,0.02);
+      background: rgba(255, 255, 255, 0.02);
       border: 1px solid var(--border-secondary);
       color: var(--text-secondary);
       z-index: 10001;
@@ -991,13 +1112,27 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
   }
 
   /* Staggered animation for elements */
-  .nav.mobile-open .nav-link:nth-child(1) { animation: slideInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.1s both; }
-  .nav.mobile-open .nav-link:nth-child(2) { animation: slideInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.15s both; }
-  .nav.mobile-open .nav-link:nth-child(3) { animation: slideInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s both; }
-  .nav.mobile-open .nav-link:nth-child(4) { animation: slideInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.25s both; }
-  .nav.mobile-open .nav-link:nth-child(5) { animation: slideInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.3s both; }
-  .nav.mobile-open .mobile-hire-btn { animation: slideInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.4s both; }
-  .nav.mobile-open .mobile-close-btn { animation: slideInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.5s both; }
+  .nav.mobile-open .nav-link:nth-child(1) {
+    animation: slideInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.1s both;
+  }
+  .nav.mobile-open .nav-link:nth-child(2) {
+    animation: slideInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.15s both;
+  }
+  .nav.mobile-open .nav-link:nth-child(3) {
+    animation: slideInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s both;
+  }
+  .nav.mobile-open .nav-link:nth-child(4) {
+    animation: slideInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.25s both;
+  }
+  .nav.mobile-open .nav-link:nth-child(5) {
+    animation: slideInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.3s both;
+  }
+  .nav.mobile-open .mobile-hire-btn {
+    animation: slideInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.4s both;
+  }
+  .nav.mobile-open .mobile-close-btn {
+    animation: slideInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.5s both;
+  }
 
   @keyframes slideInUp {
     from {
@@ -1010,100 +1145,100 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
     }
   }
 
-
-
   /* High contrast mode */
   @media (prefers-contrast: high) {
     .nav-link {
       color: var(--text-primary);
     }
-    
-
   }
 </style>
 
 <script>
   // Ensure header is always visible and properly positioned
   function ensureHeaderVisible() {
-    const header = document.querySelector('.header') as HTMLElement;
+    const header = document.querySelector(".header") as HTMLElement;
     if (header) {
-      header.style.visibility = 'visible';
-      header.style.opacity = '1';
-      header.style.display = 'block';
+      header.style.visibility = "visible";
+      header.style.opacity = "1";
+      header.style.display = "block";
     }
   }
 
   // Header remains static - no scroll effects needed
 
   // Mobile menu toggle
-  const hamburger = document.querySelector('.hamburger');
-  const nav = document.querySelector('.nav');
-  const mobileCloseBtn = document.querySelector('.mobile-close-btn');
-  
-  function isMobile() { return window.innerWidth <= 768; }
+  const hamburger = document.querySelector(".hamburger");
+  const nav = document.querySelector(".nav");
+  const mobileCloseBtn = document.querySelector(".mobile-close-btn");
 
-  hamburger?.addEventListener('click', () => {
+  function isMobile() {
+    return window.innerWidth <= 1024;
+  }
+
+  hamburger?.addEventListener("click", () => {
     // Only toggle mobile menu on mobile widths
     if (!isMobile()) return;
-    nav?.classList.toggle('mobile-open');
-    hamburger?.classList.toggle('active');
+    nav?.classList.toggle("mobile-open");
+    hamburger?.classList.toggle("active");
   });
 
   // Mobile close button
-  mobileCloseBtn?.addEventListener('click', () => {
+  mobileCloseBtn?.addEventListener("click", () => {
     if (!isMobile()) return;
-    nav?.classList.remove('mobile-open');
-    hamburger?.classList.remove('active');
+    nav?.classList.remove("mobile-open");
+    hamburger?.classList.remove("active");
   });
 
   // Ensure mobile menu is closed if viewport grows larger
-  window.addEventListener('resize', () => {
+  window.addEventListener("resize", () => {
     if (!isMobile()) {
-      nav?.classList.remove('mobile-open');
-      hamburger?.classList.remove('active');
+      nav?.classList.remove("mobile-open");
+      hamburger?.classList.remove("active");
     }
   });
 
   // Smooth scroll for navigation links
-  document.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', (e) => {
-      const targetId = link.getAttribute('href');
+  document.querySelectorAll(".nav-link").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const targetId = link.getAttribute("href");
       if (!targetId) return;
 
-      if (targetId.startsWith('#')) {
+      if (targetId.startsWith("#")) {
         e.preventDefault();
         const targetSection = document.querySelector(targetId);
 
         if (targetSection) {
           targetSection.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
+            behavior: "smooth",
+            block: "start",
           });
         }
 
         // Close mobile menu
-        nav?.classList.remove('mobile-open');
-        hamburger?.classList.remove('active');
+        nav?.classList.remove("mobile-open");
+        hamburger?.classList.remove("active");
 
         // Update active link
-        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-        link.classList.add('active');
+        document
+          .querySelectorAll(".nav-link")
+          .forEach((l) => l.classList.remove("active"));
+        link.classList.add("active");
       }
     });
   });
 
   // Initialize everything on page load
-  document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener("DOMContentLoaded", () => {
     // Create mutation observer to ensure header stays visible
-    const header = document.querySelector('.header') as HTMLElement;
+    const header = document.querySelector(".header") as HTMLElement;
     if (header) {
       const headerObserver = new MutationObserver(() => {
         ensureHeaderVisible();
       });
-      
+
       headerObserver.observe(header, {
         attributes: true,
-        attributeFilter: ['style', 'class']
+        attributeFilter: ["style", "class"],
       });
     }
 
@@ -1113,19 +1248,21 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
     // Update active nav link based on scroll position
     const observerOptions = {
       threshold: 0.15,
-      rootMargin: '-22% 0px -62% 0px'
+      rootMargin: "-22% 0px -62% 0px",
     };
 
     const setActiveLinkById = (id: string | null) => {
       if (!id) return;
       const selector = `.nav-link[href="#${id}"], .nav-link[href="/#${id}"]`;
-      const currentLink = document.querySelector(selector) as HTMLElement | null;
+      const currentLink = document.querySelector(
+        selector,
+      ) as HTMLElement | null;
       if (!currentLink) return;
 
-      document.querySelectorAll('.nav-link').forEach(link => {
-        link.classList.remove('active');
+      document.querySelectorAll(".nav-link").forEach((link) => {
+        link.classList.remove("active");
       });
-      currentLink.classList.add('active');
+      currentLink.classList.add("active");
     };
 
     const sectionObserver = new IntersectionObserver((entries) => {
@@ -1135,18 +1272,20 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
 
       if (visible.length > 0) {
-        const id = visible[0].target.getAttribute('id');
+        const id = visible[0].target.getAttribute("id");
         setActiveLinkById(id);
       }
     }, observerOptions);
 
     // Observe sections referenced by header links only
-    const navTargets = Array.from(document.querySelectorAll('.nav-link'))
-      .map((link) => (link.getAttribute('href') || '').split('#')[1])
+    const navTargets = Array.from(document.querySelectorAll(".nav-link"))
+      .map((link) => (link.getAttribute("href") || "").split("#")[1])
       .filter((id): id is string => Boolean(id));
 
     const uniqueIds = Array.from(new Set(navTargets));
-    const availableIds = uniqueIds.filter((id) => Boolean(document.getElementById(id)));
+    const availableIds = uniqueIds.filter((id) =>
+      Boolean(document.getElementById(id)),
+    );
 
     availableIds.forEach((id) => {
       const section = document.getElementById(id);
@@ -1159,7 +1298,9 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
     const updateActiveByScroll = () => {
       if (!availableIds.length) return;
 
-      const headerHeight = (document.querySelector('.header') as HTMLElement | null)?.offsetHeight || 84;
+      const headerHeight =
+        (document.querySelector(".header") as HTMLElement | null)
+          ?.offsetHeight || 84;
       const marker = window.scrollY + headerHeight + 24;
 
       let currentId = availableIds[0];
@@ -1174,8 +1315,8 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
       setActiveLinkById(currentId);
     };
 
-    window.addEventListener('scroll', updateActiveByScroll, { passive: true });
-    window.addEventListener('resize', updateActiveByScroll);
+    window.addEventListener("scroll", updateActiveByScroll, { passive: true });
+    window.addEventListener("resize", updateActiveByScroll);
 
     // Set initial active state on load
     const initial = availableIds.find((id) => {
@@ -1188,117 +1329,147 @@ const detailSubmenuClass = `submenu-link${isProjectDetailPage ? " active" : ""}`
     updateActiveByScroll();
 
     // Language menu interactions (initialized on DOM ready)
-    (function(){
-      const btn = document.querySelector('.global-lang') as HTMLButtonElement | null;
-      const menu = document.querySelector('.lang-menu') as HTMLElement | null;
-      const menuButtons = Array.from(document.querySelectorAll('.global-lang-btn')) as HTMLButtonElement[];
-      const label = document.querySelector('.global-lang .lang-label') as HTMLElement | null;
+    (function () {
+      const btn = document.querySelector(
+        ".global-lang",
+      ) as HTMLButtonElement | null;
+      const menu = document.querySelector(".lang-menu") as HTMLElement | null;
+      const menuButtons = Array.from(
+        document.querySelectorAll(".global-lang-btn"),
+      ) as HTMLButtonElement[];
+      const label = document.querySelector(
+        ".global-lang .lang-label",
+      ) as HTMLElement | null;
       if (!btn || !menu || !label) return;
 
       function closeMenu() {
-        btn!.setAttribute('aria-expanded', 'false');
-        menu!.setAttribute('aria-hidden', 'true');
+        btn!.setAttribute("aria-expanded", "false");
+        menu!.setAttribute("aria-hidden", "true");
       }
 
       // Initialize menu to closed state on page load/reload
       closeMenu();
 
       function openMenu() {
-        btn!.setAttribute('aria-expanded', 'true');
-        menu!.setAttribute('aria-hidden', 'false');
+        btn!.setAttribute("aria-expanded", "true");
+        menu!.setAttribute("aria-hidden", "false");
       }
 
-      btn.addEventListener('click', (e) => {
+      btn.addEventListener("click", (e) => {
         e.stopPropagation();
-        const expanded = btn.getAttribute('aria-expanded') === 'true';
-        if (expanded) closeMenu(); else openMenu();
+        const expanded = btn.getAttribute("aria-expanded") === "true";
+        if (expanded) closeMenu();
+        else openMenu();
       });
 
-      menuButtons.forEach(b => {
-        b.addEventListener('click', () => {
-          const lang = b.dataset.lang || 'en';
+      menuButtons.forEach((b) => {
+        b.addEventListener("click", () => {
+          const lang = b.dataset.lang || "en";
           const langUtils = (window as any).langUtils;
-          if (langUtils && typeof langUtils.setLang === 'function') {
+          if (langUtils && typeof langUtils.setLang === "function") {
             langUtils.setLang(lang);
           } else {
-            localStorage.setItem('siteLang', lang);
-            window.dispatchEvent(new CustomEvent('langChanged', { detail: { lang } }));
+            localStorage.setItem("siteLang", lang);
+            window.dispatchEvent(
+              new CustomEvent("langChanged", { detail: { lang } }),
+            );
           }
           // update UI
-          menuButtons.forEach(x => x.setAttribute('aria-pressed', (x.dataset.lang || 'en') === lang ? 'true' : 'false'));
+          menuButtons.forEach((x) =>
+            x.setAttribute(
+              "aria-pressed",
+              (x.dataset.lang || "en") === lang ? "true" : "false",
+            ),
+          );
           if (label) label.textContent = lang.toUpperCase();
           closeMenu();
         });
       });
 
       // Sync UI when language changes elsewhere
-      window.addEventListener('langChanged', (e: Event) => {
+      window.addEventListener("langChanged", (e: Event) => {
         const custom = e as CustomEvent<{ lang?: string }>;
-        const lang = custom.detail?.lang || localStorage.getItem('siteLang') || 'en';
+        const lang =
+          custom.detail?.lang || localStorage.getItem("siteLang") || "en";
         label.textContent = lang.toUpperCase();
-        menuButtons.forEach(x => x.setAttribute('aria-pressed', (x.dataset.lang || 'en') === lang ? 'true' : 'false'));
+        menuButtons.forEach((x) =>
+          x.setAttribute(
+            "aria-pressed",
+            (x.dataset.lang || "en") === lang ? "true" : "false",
+          ),
+        );
       });
 
       // Set initial state (safe precedence)
       const langUtils = (window as any).langUtils;
-      const initial = (langUtils && typeof langUtils.getCurrentLang === 'function' && langUtils.getCurrentLang()) || localStorage.getItem('siteLang') || ((navigator.language||'').startsWith('id') ? 'id' : 'en');
+      const initial =
+        (langUtils &&
+          typeof langUtils.getCurrentLang === "function" &&
+          langUtils.getCurrentLang()) ||
+        localStorage.getItem("siteLang") ||
+        ((navigator.language || "").startsWith("id") ? "id" : "en");
       label.textContent = initial.toUpperCase();
-      menuButtons.forEach(x => x.setAttribute('aria-pressed', (x.dataset.lang || 'en') === initial ? 'true' : 'false'));
+      menuButtons.forEach((x) =>
+        x.setAttribute(
+          "aria-pressed",
+          (x.dataset.lang || "en") === initial ? "true" : "false",
+        ),
+      );
 
       // Close menu on outside click
-      document.addEventListener('click', (e: Event) => {
+      document.addEventListener("click", (e: Event) => {
         const target = e.target as Node | null;
         if (!target) return;
         if (!btn.contains(target) && !menu.contains(target)) closeMenu();
       });
 
       // Close mobile menu with Escape key
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
           // only close when mobile menu is open
-          if (nav?.classList.contains('mobile-open')) {
-            nav.classList.remove('mobile-open');
-            hamburger?.classList.remove('active');
+          if (nav?.classList.contains("mobile-open")) {
+            nav.classList.remove("mobile-open");
+            hamburger?.classList.remove("active");
             closeMenu();
           }
         }
       });
-
     })();
 
     // Ensure mobile menu is closed on desktop at load (fix intermittent open state)
     if (!isMobile()) {
-      nav?.classList.remove('mobile-open');
-      hamburger?.classList.remove('active');
+      nav?.classList.remove("mobile-open");
+      hamburger?.classList.remove("active");
     }
 
     // Ensure header is visible on load
     ensureHeaderVisible();
 
     // Ensure language menu is closed on load
-    const langBtn = document.querySelector('.global-lang');
-    const langMenu = document.querySelector('.lang-menu');
+    const langBtn = document.querySelector(".global-lang");
+    const langMenu = document.querySelector(".lang-menu");
     if (langBtn && langMenu) {
-      langBtn.setAttribute('aria-expanded', 'false');
-      langMenu.setAttribute('aria-hidden', 'true');
+      langBtn.setAttribute("aria-expanded", "false");
+      langMenu.setAttribute("aria-hidden", "true");
     }
 
     // Safety cleanup: re-check shortly after load in case something else toggles it
     setTimeout(() => {
       if (!isMobile()) {
-        nav?.classList.remove('mobile-open');
-        hamburger?.classList.remove('active');
+        nav?.classList.remove("mobile-open");
+        hamburger?.classList.remove("active");
         // make sure mobile-only UI is hidden
-        document.querySelectorAll('.mobile-only-section, .mobile-close-btn').forEach(el => {
-          (el as HTMLElement).style.display = 'none';
-        });
+        document
+          .querySelectorAll(".mobile-only-section, .mobile-close-btn")
+          .forEach((el) => {
+            (el as HTMLElement).style.display = "none";
+          });
       }
       // Double-check language menu is closed
       if (langBtn && langMenu) {
-        langBtn.setAttribute('aria-expanded', 'false');
-        langMenu.setAttribute('aria-hidden', 'true');
+        langBtn.setAttribute("aria-expanded", "false");
+        langMenu.setAttribute("aria-hidden", "true");
       }
     }, 120);
-
   });
 </script>

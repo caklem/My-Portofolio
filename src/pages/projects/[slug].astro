@@ -1,6 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import Header from "../../components/Header.astro";
+import Header from "../../components/Header.vue";
 import { projects, type ProjectDetail } from "../../data/projects";
 
 export function getStaticPaths() {
@@ -21,7 +21,7 @@ const { project } = Astro.props as Props;
     title={`${project.title} | Project Detail`}
     description={project.shortDescription}
 >
-    <Header />
+    <Header client:load />
     <main class="project-detail-page">
         <section class="detail-hero">
             <div class="container">

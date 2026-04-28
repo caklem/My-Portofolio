@@ -1,4 +1,5 @@
 ---
+
 ---
 
 <section id="experience-home" class="experience-home">
@@ -13,8 +14,14 @@
         <span class="lang-en">Work Experience</span>
       </h2>
       <p class="desc">
-        <span class="lang-id">Ringkasan singkat perjalanan profesional saya. Detail lengkap tersedia di halaman Experience.</span>
-        <span class="lang-en">A quick summary of my professional journey. Full details are available on the Experience page.</span>
+        <span class="lang-id"
+          >Ringkasan singkat perjalanan profesional saya. Detail lengkap
+          tersedia di halaman Experience.</span
+        >
+        <span class="lang-en"
+          >A quick summary of my professional journey. Full details are
+          available on the Experience page.</span
+        >
       </p>
     </div>
 
@@ -22,15 +29,27 @@
       <article class="card">
         <p class="period">Nov 2025 - May 2026</p>
         <h3>Web Developer Intern (Kemnaker) - CV. Kurnia Jaya Teknik</h3>
-        <p class="summary lang-id">Membangun company profile dengan Next.js dan sistem administrasi internal Laravel + Vue.js dengan multi-role access.</p>
-        <p class="summary lang-en">Built a company profile with Next.js and an internal Laravel + Vue.js admin system with multi-role access.</p>
+        <p class="summary lang-id">
+          Membangun company profile dengan Next.js dan sistem administrasi
+          internal Laravel + Vue.js dengan multi-role access.
+        </p>
+        <p class="summary lang-en">
+          Built a company profile with Next.js and an internal Laravel + Vue.js
+          admin system with multi-role access.
+        </p>
       </article>
 
       <article class="card">
         <p class="period">Feb 2025 - Present</p>
         <h3>Freelance Fullstack Web Developer</h3>
-        <p class="summary lang-id">Mengembangkan aplikasi web klien, website responsif, serta platform top-up Roblox dengan integrasi API dan transaksi aman.</p>
-        <p class="summary lang-en">Developing client web applications, responsive websites, and a Roblox top-up platform with API integration and secure transactions.</p>
+        <p class="summary lang-id">
+          Mengembangkan aplikasi web klien, website responsif, serta platform
+          top-up Roblox dengan integrasi API dan transaksi aman.
+        </p>
+        <p class="summary lang-en">
+          Developing client web applications, responsive websites, and a Roblox
+          top-up platform with API integration and secure transactions.
+        </p>
       </article>
     </div>
 
@@ -129,7 +148,9 @@
     background: linear-gradient(135deg, #4ea5cf, #358ab7);
     border-radius: 11px;
     padding: 0.75rem 1rem;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
     white-space: normal;
     text-align: center;
     line-height: 1.35;
@@ -167,9 +188,9 @@
     }
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 480px) {
     .experience-home .container {
-      padding: 0 1rem;
+      padding: 0 0.75rem;
     }
 
     .experience-home {
@@ -185,30 +206,34 @@
     }
 
     .experience-home .cta-btn {
-      width: 100%;
+      display: flex;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto;
       justify-content: center;
-      min-height: 46px;
-      padding: 0.72rem 0.95rem;
+      min-height: 44px;
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
     }
   }
 
-  @media (max-width: 420px) {
+  @media (max-width: 390px) {
     .experience-home {
       padding: 60px 0;
     }
 
-    .experience-home .cta-btn {
-      width: 100%;
-      justify-content: center;
-      font-size: 0.9rem;
-      padding: 0.68rem 0.8rem;
+    .experience-home .container {
+      padding: 0 0.6rem;
     }
-  }
 
-  @media (max-width: 360px) {
     .experience-home .cta-btn {
-      font-size: 0.84rem;
+      display: flex;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto;
       min-height: 44px;
+      font-size: 0.85rem;
+      padding: 0.75rem 0.9rem;
     }
   }
 </style>

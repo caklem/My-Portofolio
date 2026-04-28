@@ -40,14 +40,18 @@
             anadclalulack@gmail.com
           </a>
           <p class="contact-description">
-            <span data-i18n="contact_email_desc">Send me an email and I'll get back to you as soon as possible.</span>
+            <span data-i18n="contact_email_desc"
+              >Send me an email and I'll get back to you as soon as possible.</span
+            >
           </p>
         </div>
       </div>
     </div>
 
     <div class="social-wrap">
-      <p class="social-title" data-i18n="contact_social_title">Find me on social media</p>
+      <p class="social-title" data-i18n="contact_social_title">
+        Find me on social media
+      </p>
       <div class="social-grid">
         <a
           href="https://github.com/caklem"
@@ -57,7 +61,11 @@
           aria-label="GitHub"
         >
           <span class="social-icon" aria-hidden="true">
-            <img src="https://img.icons8.com/ios-filled/50/ffffff/github.png" alt="" loading="lazy" />
+            <img
+              src="https://img.icons8.com/ios-filled/50/ffffff/github.png"
+              alt=""
+              loading="lazy"
+            />
           </span>
           <span class="social-label">GitHub</span>
         </a>
@@ -69,7 +77,11 @@
           aria-label="LinkedIn"
         >
           <span class="social-icon" aria-hidden="true">
-            <img src="https://img.icons8.com/ios-filled/50/ffffff/linkedin.png" alt="" loading="lazy" />
+            <img
+              src="https://img.icons8.com/ios-filled/50/ffffff/linkedin.png"
+              alt=""
+              loading="lazy"
+            />
           </span>
           <span class="social-label">LinkedIn</span>
         </a>
@@ -81,7 +93,11 @@
           aria-label="Instagram"
         >
           <span class="social-icon" aria-hidden="true">
-            <img src="https://img.icons8.com/ios-filled/50/ffffff/instagram-new.png" alt="" loading="lazy" />
+            <img
+              src="https://img.icons8.com/ios-filled/50/ffffff/instagram-new.png"
+              alt=""
+              loading="lazy"
+            />
           </span>
           <span class="social-label">Instagram</span>
         </a>
@@ -487,7 +503,8 @@
   }
 
   /* Responsive Design */
-  @media (max-width: 768px) {    .contact-btn {
+  @media (max-width: 768px) {
+    .contact-btn {
       gap: 0.8rem;
       padding: 0.9rem 1.8rem;
       font-size: 0.92rem;
@@ -534,10 +551,12 @@
 
     .social-grid {
       grid-template-columns: 1fr;
+      justify-items: center;
     }
 
     .social-link {
-      width: 100%;
+      width: min(100%, 320px);
+      margin: 0 auto;
       min-height: 46px;
       padding: 0.68rem 0.85rem;
     }
@@ -557,10 +576,12 @@
     }
 
     .contact-btn {
+      display: flex;
       gap: 0.5rem;
       padding: 0.75rem 1.25rem;
       font-size: 0.85rem;
-      width: 100%;
+      width: min(100%, 260px);
+      margin: 0 auto;
       justify-content: center;
       min-height: 46px;
     }
@@ -579,11 +600,27 @@
 
     .social-grid {
       grid-template-columns: 1fr;
+      justify-items: center;
     }
 
     .social-link {
-      width: 100%;
+      width: min(100%, 300px);
+      margin: 0 auto;
       min-height: 46px;
+    }
+
+    .contact-description {
+      font-size: 0.9rem;
+    }
+
+    body > div[style*="Opening email client"] {
+      right: 12px !important;
+      left: 12px !important;
+      transform: translateY(-10px) !important;
+      max-width: calc(100vw - 24px) !important;
+      text-align: center;
+      font-size: 0.8rem !important;
+      padding: 0.75rem 0.9rem !important;
     }
   }
 
@@ -591,6 +628,8 @@
     .contact-btn {
       font-size: 0.78rem;
       padding: 0.7rem 1.2rem;
+      width: min(100%, 240px);
+      margin: 0 auto;
       min-height: 44px;
       gap: 0.4rem;
     }
@@ -608,6 +647,8 @@
     }
 
     .social-link {
+      width: min(100%, 280px);
+      margin: 0 auto;
       gap: 0.35rem;
       padding: 0.6rem 0.7rem;
       min-height: 44px;
@@ -637,6 +678,8 @@
     .contact-btn {
       font-size: 0.74rem;
       padding: 0.65rem 1.05rem;
+      width: min(100%, 225px);
+      margin: 0 auto;
       min-height: 44px;
       gap: 0.35rem;
     }

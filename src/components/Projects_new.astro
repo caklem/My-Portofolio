@@ -819,7 +819,7 @@
 
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 2rem;
     margin-bottom: 4rem;
   }
@@ -1287,6 +1287,13 @@
 
     .projects-filter {
       gap: 0.5rem;
+      justify-content: flex-start;
+    }
+
+    .project-meta {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
     }
 
     .filter-btn {
@@ -1338,7 +1345,7 @@
     .code-btn {
       padding: 0.6rem 1rem;
       font-size: 0.8rem;
-      min-height: 42px;
+      min-height: 44px;
     }
 
     .btn-icon {
@@ -1363,7 +1370,7 @@
     }
 
     .filter-btn {
-      width: auto;
+      width: 100%;
       max-width: 100%;
       font-size: 0.85rem;
       padding: 0.65rem 1rem;
@@ -1386,7 +1393,7 @@
     .load-more-btn {
       width: 100%;
       justify-content: center;
-      min-height: 46px;
+      min-height: 44px;
       font-size: 0.82rem;
       padding: 0.7rem 1.5rem;
     }
@@ -1415,8 +1422,8 @@
 
   @media (max-width: 390px) {
     .filter-btn {
-      width: auto;
-      max-width: 85px;
+      width: 100%;
+      max-width: 100%;
       font-size: 0.75rem;
       padding: 0.5rem 0.75rem;
       min-height: 44px;
@@ -1434,7 +1441,7 @@
     }
 
     .load-more-btn {
-      min-height: 42px;
+      min-height: 44px;
       font-size: 0.72rem;
       padding: 0.55rem 1.2rem;
     }
@@ -1450,12 +1457,12 @@
       max-width: 100%;
       font-size: 0.7rem;
       padding: 0.5rem 0.8rem;
-      min-height: 40px;
+      min-height: 44px;
     }
 
     .preview-btn,
     .code-btn {
-      min-height: 40px;
+      min-height: 44px;
       font-size: 0.7rem;
       padding: 0.45rem 0.65rem;
     }
@@ -1472,7 +1479,7 @@
     .code-btn,
     .load-more-btn {
       font-size: 0.68rem;
-      min-height: 38px;
+      min-height: 44px;
       padding: 0.45rem 0.8rem;
     }
 

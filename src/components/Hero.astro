@@ -20,7 +20,8 @@
         <h1 class="hero-title">
           <span class="name">Mohammad Halim Perdana</span>
           <span class="title-line" data-i18n="hero_role_1">Web Developer</span>
-          <span class="title-line" data-i18n="hero_role_2">& IT Generalist</span>
+          <span class="title-line" data-i18n="hero_role_2">& IT Generalist</span
+          >
         </h1>
 
         <p class="hero-description" data-i18n="hero_description">
@@ -34,15 +35,21 @@
         <div class="hero-stats">
           <div class="stat">
             <span class="stat-number">6</span>
-            <span class="stat-label" data-i18n="hero_stat_experiences">Work Experiences</span>
+            <span class="stat-label" data-i18n="hero_stat_experiences"
+              >Work Experiences</span
+            >
           </div>
           <div class="stat">
             <span class="stat-number">FG</span>
-            <span class="stat-label" data-i18n="hero_stat_freshgrad">Fresh Graduate</span>
+            <span class="stat-label" data-i18n="hero_stat_freshgrad"
+              >Fresh Graduate</span
+            >
           </div>
           <div class="stat">
             <span class="stat-number">2025</span>
-            <span class="stat-label" data-i18n="hero_stat_since">Professional Since</span>
+            <span class="stat-label" data-i18n="hero_stat_since"
+              >Professional Since</span
+            >
           </div>
         </div>
 
@@ -324,6 +331,7 @@
 
   .hero-left {
     z-index: 2;
+    min-width: 0;
   }
 
   .greeting {
@@ -518,7 +526,9 @@
     border: 1px solid rgba(255, 255, 255, 0.45);
     opacity: 0;
     transform: scale(0.96);
-    transition: opacity 0.24s ease, transform 0.24s ease;
+    transition:
+      opacity 0.24s ease,
+      transform 0.24s ease;
   }
 
   .cta-secondary:hover::after {
@@ -541,6 +551,7 @@
     gap: 1.5rem;
     z-index: 2;
     justify-self: center;
+    min-width: 0;
   }
 
   .hero-image-container {
@@ -691,8 +702,9 @@
     align-items: center;
     justify-content: center;
     font-size: 1.1rem;
-    animation: iconFloat 5s ease-in-out infinite;
+    animation: iconFloat 4.2s ease-in-out infinite;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    will-change: transform;
   }
 
   .icon-1 {
@@ -704,13 +716,13 @@
   .icon-2 {
     top: 50%;
     right: -55px;
-    animation-delay: -1.5s;
+    animation-delay: -1.1s;
   }
 
   .icon-3 {
     bottom: 45px;
     left: -35px;
-    animation-delay: -3s;
+    animation-delay: -2.2s;
   }
 
   @keyframes heroImageFloat {
@@ -760,16 +772,20 @@
   @keyframes iconFloat {
     0%,
     100% {
-      transform: translateY(0px) rotate(0deg);
-      opacity: 0.7;
+      transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+      opacity: 0.82;
     }
-    33% {
-      transform: translateY(-8px) rotate(120deg);
+    25% {
+      transform: translate3d(5px, -11px, 0) scale(1.07) rotate(8deg);
       opacity: 1;
     }
-    66% {
-      transform: translateY(5px) rotate(240deg);
-      opacity: 0.8;
+    50% {
+      transform: translate3d(-2px, -3px, 0) scale(0.97) rotate(-6deg);
+      opacity: 0.9;
+    }
+    75% {
+      transform: translate3d(4px, 7px, 0) scale(1.02) rotate(5deg);
+      opacity: 0.95;
     }
   }
 
@@ -1304,6 +1320,12 @@
       text-align: center;
     }
 
+    .hero-left,
+    .hero-right {
+      width: 100%;
+      min-width: 0;
+    }
+
     .hero-description {
       text-align: center;
       max-width: 100%;
@@ -1360,7 +1382,9 @@
     }
 
     .hero-stats .stat {
-      min-width: 92px;
+      min-width: 88px;
+      flex: 1 1 120px;
+      max-width: 180px;
     }
 
     .hero-actions {
@@ -1373,8 +1397,9 @@
 
     .cta-primary,
     .cta-secondary {
-      width: 100%;
-      max-width: 280px;
+      width: fit-content;
+      max-width: min(100%, 280px);
+      margin: 0 auto;
       min-height: 46px;
       justify-content: center;
     }
@@ -1416,6 +1441,45 @@
     }
   }
 
+  @media (max-width: 640px) {
+    .code-snippet {
+      display: none;
+    }
+
+    .tech-icon {
+      display: flex;
+      width: 30px;
+      height: 30px;
+      font-size: 0.9rem;
+    }
+
+    .icon-1 {
+      left: -22px;
+      top: 24px;
+    }
+
+    .icon-2 {
+      right: -18px;
+      top: 48%;
+    }
+
+    .icon-3 {
+      left: -14px;
+      bottom: 24px;
+    }
+
+    .hero-stats {
+      width: 100%;
+      gap: 1rem;
+    }
+
+    .hero-stats .stat {
+      min-width: 0;
+      flex: 1 1 calc(50% - 0.5rem);
+      max-width: none;
+    }
+  }
+
   @media (max-width: 480px) {
     .container {
       padding: 0 1rem;
@@ -1452,26 +1516,35 @@
     }
 
     .tech-icon {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       font-size: 0.8rem;
     }
 
     .icon-1 {
-      left: -35px;
+      left: -14px;
+      top: 22px;
     }
 
     .icon-2 {
-      right: -35px;
+      right: -12px;
+      top: 48%;
     }
 
     .icon-3 {
-      left: -25px;
+      left: -8px;
+      bottom: 20px;
     }
 
     .hero-stats {
       gap: 1.5rem;
       padding: 1rem 0;
+    }
+
+    .hero-stats .stat {
+      min-width: 0;
+      flex: 1 1 100px;
+      max-width: 150px;
     }
 
     .stat-number {
@@ -1483,11 +1556,10 @@
     }
 
     .profile-card {
-      max-width: 300px;
+      max-width: 100%;
     }
 
-    .code-snippet,
-    .tech-icon {
+    .code-snippet {
       display: none;
     }
 
@@ -1516,6 +1588,9 @@
       font-size: 0.78rem;
       min-height: 44px;
       gap: 0.35rem;
+      width: fit-content;
+      max-width: min(100%, 260px);
+      margin: 0 auto;
     }
 
     .cta-primary svg {
@@ -1554,8 +1629,29 @@
       height: 150px;
     }
 
+    .tech-icon {
+      width: 24px;
+      height: 24px;
+      font-size: 0.72rem;
+    }
+
+    .icon-1 {
+      left: -10px;
+      top: 20px;
+    }
+
+    .icon-2 {
+      right: -10px;
+      top: 48%;
+    }
+
+    .icon-3 {
+      left: -6px;
+      bottom: 16px;
+    }
+
     .profile-card {
-      max-width: 280px;
+      max-width: 100%;
     }
 
     .profile-content {
@@ -1570,6 +1666,9 @@
       font-size: 0.72rem;
       min-height: 44px;
       gap: 0.3rem;
+      width: fit-content;
+      max-width: min(100%, 240px);
+      margin: 0 auto;
     }
 
     .cta-primary svg {
@@ -1619,7 +1718,7 @@
     }
 
     .profile-card {
-      max-width: 260px;
+      max-width: 100%;
     }
   }
 
@@ -1627,7 +1726,8 @@
     .profile-card,
     .profile-card::after,
     .status-indicator,
-    .status-indicator::after {
+    .status-indicator::after,
+    .tech-icon {
       animation: none;
     }
   }
