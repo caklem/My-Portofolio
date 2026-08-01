@@ -21,28 +21,29 @@ const {
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
-		<meta name="theme-color" content="#4ea5cf" />
+		<meta name="theme-color" content="#9fe870" />
 		<title>{title}</title>
 		<link
 			href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
 			rel="stylesheet"
+			crossorigin
+		/>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800;900&display=swap"
+			rel="stylesheet"
+			crossorigin
 		/>
 		<script>
-			// Apply saved theme immediately to avoid flash — force dark to prevent white background
+			// Apply saved theme immediately to avoid flash
 			(function () {
 				try {
-					let saved = localStorage.getItem("theme");
-					// If saved theme is light, override it to dark for consistent dark-only appearance
-					if (saved === "light") {
-						saved = "dark";
-						localStorage.setItem("theme", "dark");
-					}
+					const saved = localStorage.getItem("theme");
 					const theme = saved || "dark";
 					document.documentElement.setAttribute("data-theme", theme);
 					// Inline fallback backgrounds to prevent flash before CSS loads
-					document.documentElement.style.background = "#0a0a0f";
-					if (document.body)
-						document.body.style.background = "#0a0a0f";
+					const bg = theme === "light" ? "#e8ebe6" : "#0e0f0c";
+					document.documentElement.style.background = bg;
+					if (document.body) document.body.style.background = bg;
 				} catch (e) {
 					/* ignore */
 				}
@@ -55,7 +56,10 @@ const {
 					const I18N: Record<string, { en: string; id: string }> = {
 						header_home: { en: "Home", id: "Beranda" },
 						header_about: { en: "About", id: "Tentang" },
-						header_experience: { en: "Experience", id: "Pengalaman" },
+						header_experience: {
+							en: "Experience",
+							id: "Pengalaman",
+						},
 						header_projects: { en: "Projects", id: "Proyek" },
 						header_project_detail: {
 							en: "Project Detail",
@@ -63,6 +67,7 @@ const {
 						},
 						header_skills: { en: "Skills", id: "Keahlian" },
 						header_contact: { en: "Contact", id: "Kontak" },
+						header_gallery: { en: "Gallery", id: "Galeri" },
 						header_hire: { en: "Hire Me", id: "Hubungi Saya" },
 						hero_greeting: { en: "Hello, I'm", id: "Halo, saya" },
 						hero_role_1: {
@@ -339,19 +344,15 @@ const {
 
 					const applyI18n = (lang: string) => {
 						const normalized = lang === "id" ? "id" : "en";
-						console.log("🔄 applyI18n called with:", normalized);
-						const elements = document.querySelectorAll<HTMLElement>("[data-i18n]");
-						console.log("📝 Found elements with data-i18n:", elements.length);
+						const elements =
+							document.querySelectorAll<HTMLElement>(
+								"[data-i18n]",
+							);
 						elements.forEach((el) => {
 							const key = el.dataset.i18n || "";
 							const entry = I18N[key];
-							if (!entry) {
-								console.warn("⚠️ Missing translation for key:", key);
-								return;
-							}
-							const oldText = el.textContent;
+							if (!entry) return;
 							el.textContent = entry[normalized];
-							console.log(`✨ Updated "${key}": "${oldText}" → "${el.textContent}"`);
 						});
 						document
 							.querySelectorAll<HTMLInputElement>(
@@ -420,26 +421,29 @@ const {
 						: "en";
 					const lang = saved || systemPref || "en";
 
+					const normalized = lang === "id" ? "id" : "en";
+					document.documentElement.setAttribute(
+						"data-lang",
+						normalized,
+					);
+					document.documentElement.setAttribute("lang", normalized);
+					localStorage.setItem("siteLang", normalized);
+
 					const applyLang = (l: string) => {
-						const normalized = l === "id" ? "id" : "en";
+						const langNorm = l === "id" ? "id" : "en";
 						document.documentElement.setAttribute(
 							"data-lang",
-							normalized,
+							langNorm,
 						);
-						document.documentElement.setAttribute(
-							"lang",
-							normalized,
-						);
-						localStorage.setItem("siteLang", normalized);
-						applyI18n(normalized);
+						document.documentElement.setAttribute("lang", langNorm);
+						localStorage.setItem("siteLang", langNorm);
+						applyI18n(langNorm);
 						win.dispatchEvent(
 							new CustomEvent("langChanged", {
-								detail: { lang: normalized },
+								detail: { lang: langNorm },
 							}),
 						);
 					};
-
-					applyLang(lang);
 
 					// Expose global helpers
 					win.langUtils = {
@@ -461,13 +465,17 @@ const {
 					win.addEventListener("langChanged", (e: Event) => {
 						const event = e as CustomEvent;
 						const newLang = event.detail?.lang || "en";
-						console.log("🌐 langChanged event received:", newLang);
 						const normalized = newLang === "id" ? "id" : "en";
-						document.documentElement.setAttribute("lang", normalized);
-						document.documentElement.setAttribute("data-lang", normalized);
+						document.documentElement.setAttribute(
+							"lang",
+							normalized,
+						);
+						document.documentElement.setAttribute(
+							"data-lang",
+							normalized,
+						);
 						localStorage.setItem("siteLang", normalized);
 						applyI18n(normalized);
-						console.log("✅ Translations applied for:", normalized);
 					});
 
 					document.addEventListener("DOMContentLoaded", () => {
@@ -482,8 +490,6 @@ const {
 				}
 			})();
 		</script>
-
-		<link rel="stylesheet" href="/src/styles/variables.css" />
 
 		<!-- Open Graph / Social Media Meta Tags -->
 		<meta property="og:type" content="website" />
@@ -504,73 +510,77 @@ const {
 </html>
 
 <style>
-	/* Theme Variables */
+	/* Theme Variables — Wise-inspired */
 	:root {
-		/* Colors */
-		--primary-gradient: linear-gradient(135deg, #4ea5cf 0%, #358ab7 100%);
-		--primary-color: #4ea5cf;
-		--secondary-color: #358ab7;
-		--accent-color: #f59e0b;
+		--ink: #0e0f0c;
+		--primary-color: #9fe870;
+		--primary-dark: #8dd85e;
+		--primary-hover: #cdffad;
+		--on-primary: #0e0f0c;
 
-		/* Transition */
+		--font-display:
+			"Manrope", "Inter", system-ui, -apple-system, sans-serif;
+		--font-body: "Inter", system-ui, -apple-system, sans-serif;
+
+		--rounded-sm: 8px;
+		--rounded-md: 12px;
+		--rounded-lg: 16px;
+		--rounded-xl: 24px;
+		--rounded-pill: 9999px;
+
 		--theme-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 	}
 
-	/* Dark Theme (Default) */
 	[data-theme="dark"] {
-		--bg-primary: #0a0a0f;
-		--bg-secondary: #0f0f13;
-		--bg-tertiary: #171719;
-		/* Use darker overlays for cards to avoid bright patches */
-		--bg-card: rgba(10, 10, 12, 0.6);
-		--bg-card-hover: rgba(10, 10, 12, 0.75);
+		--bg-primary: #0e0f0c;
+		--bg-secondary: #1a1b18;
+		--bg-tertiary: #242523;
+		--bg-card: rgba(26, 27, 24, 0.85);
+		--bg-card-hover: rgba(36, 37, 35, 0.95);
 
-		--text-primary: #ffffff;
-		--text-secondary: #e2e8f0;
-		--text-tertiary: #a0a0a0;
-		--text-muted: #8b8b8b;
+		--text-primary: #e8ebe6;
+		--text-secondary: #c5c7c2;
+		--text-tertiary: #868685;
+		--text-muted: #5e5f5d;
 
-		--border-primary: rgba(255, 255, 255, 0.06);
+		--border-primary: rgba(255, 255, 255, 0.08);
 		--border-secondary: rgba(255, 255, 255, 0.04);
-		--border-accent: rgba(78, 165, 207, 0.22);
+		--border-accent: rgba(159, 232, 112, 0.2);
 
-		--shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.6);
-		--shadow-md: 0 10px 30px rgba(0, 0, 0, 0.6);
-		--shadow-lg: 0 30px 60px rgba(10, 10, 12, 0.6);
-		--shadow-accent: 0 8px 25px rgba(78, 165, 207, 0.18);
+		--shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.5);
+		--shadow-md: 0 6px 20px rgba(0, 0, 0, 0.6);
+		--shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.7);
+		--shadow-accent: 0 4px 16px rgba(159, 232, 112, 0.12);
 
-		/* Scrollbar */
-		--scrollbar-track: #0f0f13;
-		--scrollbar-thumb: linear-gradient(135deg, #4ea5cf, #358ab7);
-		--scrollbar-thumb-hover: linear-gradient(135deg, #3f95c2, #358ab7);
+		--scrollbar-track: #1a1b18;
+		--scrollbar-thumb: #9fe870;
+		--scrollbar-thumb-hover: #cdffad;
 	}
 
-	/* Light Theme */
 	[data-theme="light"] {
-		--bg-primary: #ffffff;
-		--bg-secondary: #f8fafc;
-		--bg-tertiary: #f1f5f9;
-		--bg-card: rgba(255, 255, 255, 0.8);
-		--bg-card-hover: rgba(255, 255, 255, 0.95);
+		--bg-primary: #e8ebe6;
+		--bg-secondary: #ffffff;
+		--bg-tertiary: #f0f2ee;
+		--bg-card: rgba(255, 255, 255, 0.95);
+		--bg-card-hover: #ffffff;
 
-		--text-primary: #1a202c;
-		--text-secondary: #2d3748;
-		--text-tertiary: #4a5568;
-		--text-muted: #718096;
+		--text-primary: #0e0f0c;
+		--text-secondary: #454745;
+		--text-tertiary: #868685;
+		--text-muted: #a0a19e;
 
-		--border-primary: rgba(0, 0, 0, 0.1);
-		--border-secondary: rgba(0, 0, 0, 0.05);
-		--border-accent: rgba(78, 165, 207, 0.4);
+		--border-primary: rgba(14, 15, 12, 0.08);
+		--border-secondary: rgba(14, 15, 12, 0.04);
+		--border-accent: rgba(159, 232, 112, 0.25);
 
-		--shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.08);
-		--shadow-md: 0 10px 30px rgba(0, 0, 0, 0.12);
-		--shadow-lg: 0 30px 60px rgba(78, 165, 207, 0.1);
-		--shadow-accent: 0 8px 25px rgba(78, 165, 207, 0.25);
+		--shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+		--shadow-md: 0 6px 20px rgba(0, 0, 0, 0.06);
+		--shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.08);
+		--shadow-accent: 0 4px 16px rgba(159, 232, 112, 0.2);
 
-		/* Scrollbar */
-		--scrollbar-track: #e2e8f0;
-		--scrollbar-thumb: linear-gradient(135deg, #4ea5cf, #358ab7);
-		--scrollbar-thumb-hover: linear-gradient(135deg, #3f95c2, #358ab7);
+		--scrollbar-track: #e8ebe6;
+		--scrollbar-thumb: #9fe870;
+		--scrollbar-thumb-hover: #8dd85e;
 	}
 
 	*,
@@ -582,6 +592,8 @@ const {
 	html {
 		scroll-behavior: smooth;
 		font-size: 16px;
+		overflow-x: hidden;
+		width: 100%;
 		transition: var(--theme-transition);
 		/* ensure page background uses dark theme immediately */
 		background: var(--bg-primary) !important;
@@ -590,14 +602,7 @@ const {
 	body {
 		margin: 0;
 		padding: 0;
-		font-family:
-			"Inter",
-			system-ui,
-			-apple-system,
-			BlinkMacSystemFont,
-			"Segoe UI",
-			Roboto,
-			sans-serif;
+		font-family: var(--font-body);
 		background: var(
 			--bg-primary
 		) !important; /* force dark bg to prevent flashes */
@@ -640,12 +645,12 @@ const {
 
 	/* Selection styling */
 	::selection {
-		background: rgba(78, 165, 207, 0.3);
+		background: rgba(96, 165, 250, 0.3);
 		color: var(--text-primary);
 	}
 
 	::-moz-selection {
-		background: rgba(78, 165, 207, 0.3);
+		background: rgba(96, 165, 250, 0.3);
 		color: var(--text-primary);
 	}
 
@@ -657,7 +662,7 @@ const {
 
 	/* Common utilities */
 	.section-padding {
-		padding: 100px 0;
+		padding: 80px 0;
 	}
 
 	main.main-content {
@@ -696,21 +701,107 @@ const {
 		overflow-x: hidden;
 	}
 
-	/* Theme transition animations */
-	*,
-	*::before,
-	*::after {
-		transition-property:
-			background-color, border-color, color, fill, stroke, box-shadow;
-		transition-duration: 0.3s;
-		transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+	/* ====== SCROLL ANIMATIONS ====== */
+	:global(.animate-on-scroll) {
+		opacity: 0;
+		transform: translateY(24px);
 	}
 
-	/* Smooth entrance animations */
+	:global(.animate-on-scroll.animated) {
+		opacity: 1;
+		transform: translateY(0);
+		animation: fadeInUp 0.7s cubic-bezier(0.23, 1, 0.32, 1) both;
+		animation-delay: var(--anim-delay, 0s);
+	}
+
+	:global(.animate-on-scroll.scale-in) {
+		transform: translateY(0) scale(0.94);
+	}
+	:global(.animate-on-scroll.scale-in.animated) {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+		animation: scaleUp 0.7s cubic-bezier(0.23, 1, 0.32, 1) both;
+		animation-delay: var(--anim-delay, 0s);
+	}
+
+	:global(.animate-on-scroll.slide-left) {
+		transform: translateX(-24px);
+	}
+	:global(.animate-on-scroll.slide-left.animated) {
+		opacity: 1;
+		transform: translateX(0);
+		animation: slideInLeft 0.6s cubic-bezier(0.23, 1, 0.32, 1) both;
+		animation-delay: var(--anim-delay, 0s);
+	}
+
+	:global(.animate-on-scroll.slide-right) {
+		transform: translateX(24px);
+	}
+	:global(.animate-on-scroll.slide-right.animated) {
+		opacity: 1;
+		transform: translateX(0);
+		animation: slideInRight 0.6s cubic-bezier(0.23, 1, 0.32, 1) both;
+		animation-delay: var(--anim-delay, 0s);
+	}
+
+	:global(.animate-on-scroll.slide-up) {
+		transform: translateY(32px);
+	}
+	:global(.animate-on-scroll.slide-up.animated) {
+		opacity: 1;
+		transform: translateY(0);
+		animation: slideUpIn 0.7s cubic-bezier(0.23, 1, 0.32, 1) both;
+		animation-delay: var(--anim-delay, 0s);
+	}
+
 	@keyframes fadeInUp {
 		from {
 			opacity: 0;
-			transform: translateY(30px);
+			transform: translateY(24px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	@keyframes scaleUp {
+		from {
+			opacity: 0;
+			transform: scale(0.94) translateY(0);
+		}
+		to {
+			opacity: 1;
+			transform: scale(1) translateY(0);
+		}
+	}
+
+	@keyframes slideInLeft {
+		from {
+			opacity: 0;
+			transform: translateX(-24px);
+		}
+		to {
+			opacity: 1;
+			transform: translateX(0);
+		}
+	}
+
+	@keyframes slideInRight {
+		from {
+			opacity: 0;
+			transform: translateX(24px);
+		}
+		to {
+			opacity: 1;
+			transform: translateX(0);
+		}
+	}
+
+	@keyframes slideUpIn {
+		from {
+			opacity: 0;
+			transform: translateY(32px);
 		}
 		to {
 			opacity: 1;
@@ -736,15 +827,16 @@ const {
 		}
 	}
 
-	.animate-on-scroll {
-		opacity: 0;
-		transform: translateY(30px);
-		transition: all 0.6s ease-out;
-	}
-
-	.animate-on-scroll.animated {
-		opacity: 1;
-		transform: translateY(0);
+	/* Global reveal keyframes */
+	@keyframes reveal-up {
+		0% {
+			opacity: 0;
+			transform: translateY(30px) scale(0.97);
+		}
+		100% {
+			opacity: 1;
+			transform: translateY(0) scale(1);
+		}
 	}
 
 	/* Theme transition effect */
@@ -787,18 +879,19 @@ const {
 			padding: 60px 0;
 		}
 
-		main.main-content :where(
-			button,
-			.contact-btn,
-			.load-more-btn,
-			.preview-btn,
-			.code-btn,
-			.filter-btn,
-			.cta,
-			.cta-btn,
-			.back-btn,
-			.hire-btn
-		) {
+		main.main-content
+			:where(
+				button,
+				.contact-btn,
+				.load-more-btn,
+				.preview-btn,
+				.code-btn,
+				.filter-btn,
+				.cta,
+				.cta-btn,
+				.back-btn,
+				.hire-btn
+			) {
 			min-height: 42px;
 		}
 	}
@@ -864,12 +957,59 @@ const {
 	}
 </style>
 
+<style is:global>
+	/* Global button styles — shared across all components */
+	.btn-primary,
+	.btn-outline {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		padding: 0.6rem 1.25rem;
+		border-radius: var(--rounded-xl);
+		font-family: var(--font-body);
+		font-weight: 600;
+		font-size: 0.95rem;
+		text-decoration: none;
+		cursor: pointer;
+		transition: var(--theme-transition);
+		min-height: 44px;
+	}
+
+	.btn-primary {
+		border: none;
+		background: var(--primary-color);
+		color: var(--on-primary);
+	}
+	.btn-primary:hover {
+		background: var(--primary-hover);
+		transform: translateY(-2px);
+	}
+
+	.btn-outline {
+		border: 2px solid var(--text-primary);
+		color: var(--text-primary);
+		background: transparent;
+	}
+	.btn-outline:hover {
+		background: var(--text-primary);
+		color: var(--bg-primary);
+	}
+
+	.btn-lg {
+		padding: 0.75rem 1.75rem;
+		font-size: 1rem;
+		min-height: 48px;
+	}
+</style>
+
 <script>
 	// Theme Management System
 	document.addEventListener("DOMContentLoaded", () => {
 		initializeTheme();
 		setupThemeToggle();
 		setupSystemThemeDetection();
+		setupScrollAnimations();
 	});
 
 	function initializeTheme() {
@@ -956,6 +1096,54 @@ const {
         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="2" fill="none"/>
       `;
 		}
+	}
+
+	function setupScrollAnimations() {
+		const els = document.querySelectorAll(".animate-on-scroll");
+		if (!els.length) return;
+
+		// Handle data-anim-delay
+		document.querySelectorAll("[data-anim-delay]").forEach((el) => {
+			el.style.setProperty(
+				"--anim-delay",
+				el.getAttribute("data-anim-delay") + "s",
+			);
+		});
+
+		const observer = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((entry) => {
+					if (entry.isIntersecting) {
+						entry.target.classList.add("animated");
+						observer.unobserve(entry.target);
+					}
+				});
+			},
+			{ threshold: 0.05, rootMargin: "0px 0px 0px 0px" },
+		);
+
+		els.forEach((el) => {
+			// Immediately reveal if already in viewport on page load
+			const rect = el.getBoundingClientRect();
+			const vh = window.innerHeight;
+			if (rect.top < vh - 40 && rect.bottom > 0) {
+				// Add a small delay to ensure animation plays
+				requestAnimationFrame(() => {
+					el.classList.add("animated");
+				});
+			} else {
+				observer.observe(el);
+			}
+		});
+
+		// Safety fallback: reveal any remaining hidden elements after 2s
+		setTimeout(() => {
+			document
+				.querySelectorAll(".animate-on-scroll:not(.animated)")
+				.forEach((el) => {
+					el.classList.add("animated");
+				});
+		}, 2000);
 	}
 
 	// Export theme utilities for other components
