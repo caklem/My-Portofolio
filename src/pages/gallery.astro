@@ -1,0 +1,17 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.vue";
+import Footer from "../components/Footer.astro";
+import GalleryBoard from "../components/GalleryBoard.vue";
+---
+
+<Layout
+  title="Gallery - Mohammad Halim Perdana"
+  description="A lightweight image and text board demo powered by JSONBin cloud storage."
+>
+  <Header client:load />
+  <main class="main-content">
+    <GalleryBoard client:load />
+  </main>
+  <Footer />
+</Layout>
