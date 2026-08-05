@@ -147,6 +147,7 @@ const { project } = Astro.props as Props;
         color: var(--text-primary);
         padding: 6rem 0 4rem;
         position: relative;
+        overflow-x: hidden;
     }
 
     .container {
@@ -179,6 +180,8 @@ const { project } = Astro.props as Props;
     .hero-copy {
         width: 100%;
         max-width: 100%;
+        overflow-wrap: break-word;
+        word-break: break-word;
     }
 
     .eyebrow {
@@ -282,7 +285,7 @@ const { project } = Astro.props as Props;
 
     .hero-media {
         margin-top: 1.5rem;
-        padding: 0.75rem;
+        padding: 0;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -296,11 +299,10 @@ const { project } = Astro.props as Props;
         width: 100%;
         height: auto;
         aspect-ratio: 16 / 9;
-        object-fit: contain;
-        object-position: center;
-        border-radius: var(--rounded-lg);
-        background: var(--bg-primary);
-        border: 1px solid var(--border-primary);
+        object-fit: cover;
+        object-position: center top;
+        border-radius: var(--rounded-xl);
+        max-width: 100%;
     }
 
     .detail-body {
@@ -360,12 +362,10 @@ const { project } = Astro.props as Props;
             font-size: 1.08rem;
         }
 
-        .hero-media {
-            padding: 1rem;
-        }
-
         .hero-media img {
             max-height: 520px;
+            object-fit: contain;
+            object-position: center;
         }
 
         .detail-body {
@@ -389,6 +389,10 @@ const { project } = Astro.props as Props;
             padding: 0 1rem;
         }
 
+        .hero-media {
+            margin-top: 1.25rem;
+        }
+
         .action-row {
             flex-direction: column;
         }
@@ -405,12 +409,55 @@ const { project } = Astro.props as Props;
 
         .detail-body {
             gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .detail-card {
+            padding: 1.25rem;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .project-detail-page {
+            padding: 4.5rem 0 2.5rem;
+        }
+
+        .container {
+            padding: 0 1rem;
+        }
+
+        .hero-media {
+            margin-top: 1rem;
+            border-radius: var(--rounded-lg);
+        }
+
+        .hero-media img {
+            border-radius: var(--rounded-lg);
+            aspect-ratio: 4 / 3;
+        }
+
+        .detail-body {
+            margin-top: 1.25rem;
         }
     }
 
     @media (max-width: 480px) {
         .container {
-            padding: 0 0.75rem;
+            padding: 0 0.85rem;
+        }
+
+        .hero-media {
+            margin-left: -0.85rem;
+            margin-right: -0.85rem;
+            width: calc(100% + 1.7rem);
+            border-radius: 0;
+            border-left: none;
+            border-right: none;
+        }
+
+        .hero-media img {
+            border-radius: 0;
+            aspect-ratio: 4 / 3;
         }
 
         h1 {
@@ -432,18 +479,52 @@ const { project } = Astro.props as Props;
             justify-content: center;
         }
 
+        .meta-row {
+            gap: 0.4rem;
+        }
+
         .meta-row span {
             font-size: 0.78rem;
+            padding: 0.25rem 0.55rem;
         }
 
         .chip {
             font-size: 0.76rem;
+            padding: 0.25rem 0.55rem;
+        }
+
+        .chip-wrap {
+            gap: 0.4rem;
+        }
+
+        .detail-body {
+            gap: 0.85rem;
+            margin-top: 1rem;
+        }
+
+        .detail-card {
+            padding: 1.1rem;
+        }
+
+        .detail-card h2 {
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .action-row {
+            gap: 0.6rem;
         }
     }
 
     @media (max-width: 390px) {
         .container {
-            padding: 0 0.6rem;
+            padding: 0 0.65rem;
+        }
+
+        .hero-media {
+            margin-left: -0.65rem;
+            margin-right: -0.65rem;
+            width: calc(100% + 1.3rem);
         }
 
         h1 {
@@ -455,7 +536,7 @@ const { project } = Astro.props as Props;
         }
 
         .eyebrow {
-            font-size: 0.75rem;
+            font-size: 0.7rem;
         }
 
         .cta {
@@ -472,7 +553,15 @@ const { project } = Astro.props as Props;
         }
 
         .detail-card {
-            padding: 1.25rem;
+            padding: 1rem;
+        }
+
+        .meta-row span {
+            font-size: 0.74rem;
+        }
+
+        .chip {
+            font-size: 0.72rem;
         }
     }
 
@@ -481,13 +570,40 @@ const { project } = Astro.props as Props;
             padding: 0 0.55rem;
         }
 
+        .hero-media {
+            margin-left: -0.55rem;
+            margin-right: -0.55rem;
+            width: calc(100% + 1.1rem);
+        }
+
+        h1 {
+            font-size: clamp(1.3rem, 8vw, 1.7rem);
+        }
+
+        .lead {
+            font-size: 0.85rem;
+        }
+
         .cta {
             font-size: 0.78rem;
+            padding: 0.55rem 1rem;
             min-height: 44px;
         }
 
         .back-link {
             font-size: 0.78rem;
+        }
+
+        .detail-card {
+            padding: 0.85rem;
+        }
+
+        .detail-card h2 {
+            font-size: 0.95rem;
+        }
+
+        .meta-row span {
+            font-size: 0.72rem;
         }
     }
 </style>
